@@ -64,15 +64,13 @@
             "low": 3.359,
             "price_source": "tencent_realtime_quote",
             "price_as_of": "2026-12-04 16:14:55",
-            "yield": 4.2395,
-            "impliedYield": 4.2395,
-            "yield_method": "trailing_12m_cash_distributions",
-            "trailing_12m_cash_per_unit": 0.143,
-            "distribution_count": 1,
-            "distribution_as_of": "2026-01-21",
-            "distribution_months": {
-                "1": 1.0
-            }
+            "yield": null,
+            "impliedYield": null,
+            "yield_method": "no_cash_distribution_in_trailing_12m",
+            "trailing_12m_cash_per_unit": 0,
+            "distribution_count": 0,
+            "distribution_as_of": "",
+            "distribution_months": {}
         },
         "561960": {
             "name": "央企回报ETF招商",
@@ -271,18 +269,13 @@
             "low": 141.588,
             "price_source": "tencent_realtime_quote",
             "price_as_of": "2026-12-04 16:14:43",
-            "yield": 1.879,
-            "impliedYield": 1.879,
-            "yield_method": "trailing_12m_cash_distributions",
-            "trailing_12m_cash_per_unit": 2.6605,
-            "distribution_count": 4,
-            "distribution_as_of": "2026-09-18",
-            "distribution_months": {
-                "3": 0.214809,
-                "6": 0.306108,
-                "9": 0.233189,
-                "12": 0.245894
-            }
+            "yield": null,
+            "impliedYield": null,
+            "yield_method": "no_cash_distribution_in_trailing_12m",
+            "trailing_12m_cash_per_unit": 0,
+            "distribution_count": 0,
+            "distribution_as_of": "",
+            "distribution_months": {}
         },
         "508099": {
             "name": "建信中关村REIT",
@@ -314,13 +307,15 @@
             "low": 2.466,
             "price_source": "tencent_realtime_quote",
             "price_as_of": "2026-12-04 16:14:33",
-            "yield": null,
-            "impliedYield": null,
-            "yield_method": "no_cash_distribution_in_trailing_12m",
-            "trailing_12m_cash_per_unit": 0,
-            "distribution_count": 0,
-            "distribution_as_of": "",
-            "distribution_months": {}
+            "yield": 1.6626,
+            "impliedYield": 1.6626,
+            "yield_method": "trailing_12m_cash_distributions",
+            "trailing_12m_cash_per_unit": 0.041,
+            "distribution_count": 1,
+            "distribution_as_of": "2026-01-19",
+            "distribution_months": {
+                "1": 1.0
+            }
         },
         "513180": {
             "name": "恒生科技ETF华夏",
@@ -346,10 +341,10 @@
         "fallback": "null yield means no verified trailing cash distribution; the UI may show a clearly labelled planning assumption"
     },
     "data_quality": {
-        "generated_at": "2026-12-04 18:14:09",
+        "generated_at": "2026-12-04 21:07:47",
         "assets_checked": 18,
-        "unverified_stable_cashflow_count": 4,
-        "fetch_error_count": 0,
+        "unverified_stable_cashflow_count": 3,
+        "fetch_error_count": 3,
         "alerts": [
             {
                 "code": "511360",
@@ -370,6 +365,15 @@
                 "detail": "该资产近12个月在分红数据源中无真实现金分配记录，界面使用的收益率是规划假设，不是可核验的实际分红。"
             },
             {
+                "code": "510880",
+                "name": "华泰柏瑞红利 ETF",
+                "income_type": "dividend",
+                "declared_yield": 4.0,
+                "severity": "error",
+                "reason": "dividend_source_fetch_failed",
+                "detail": "<urlopen error _ssl.c:1001: The handshake operation timed out>"
+            },
+            {
                 "code": "561960",
                 "name": "央企股东回报 ETF",
                 "income_type": "dividend",
@@ -383,9 +387,18 @@
                 "name": "政金债券 ETF",
                 "income_type": "cash_interest",
                 "declared_yield": 2.6,
-                "severity": "warning",
-                "reason": "no_verified_cash_distribution_in_trailing_12m",
-                "detail": "该资产近12个月在分红数据源中无真实现金分配记录，界面使用的收益率是规划假设，不是可核验的实际分红。"
+                "severity": "error",
+                "reason": "dividend_source_fetch_failed",
+                "detail": "<urlopen error _ssl.c:1001: The handshake operation timed out>"
+            },
+            {
+                "code": "511010",
+                "name": "国债 ETF",
+                "income_type": "cash_interest",
+                "declared_yield": 2.3,
+                "severity": "error",
+                "reason": "dividend_source_fetch_failed",
+                "detail": "<urlopen error _ssl.c:1001: The handshake operation timed out>"
             }
         ]
     },
