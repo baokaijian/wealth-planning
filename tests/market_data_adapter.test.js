@@ -73,7 +73,7 @@ test('估值适配器补齐 PE/PB/股息率及历史百分位', async () => {
   const indices = buildValuationIndices([
     { date: '2026-01-01', index_code: '000300', pe: 10, pb: 1.1, dividend_yield: 3 },
     { date: '2026-10-08', index_code: '000300', pe: 15, pb: 1.6, dividend_yield: 2, pe_percentile_3y: 80, pb_percentile_3y: 70, dividend_yield_percentile_3y: 20 }
-  ], [{ code: '000300', name: '沪深300', type: 'broad', defaultPercentile: 50 }]);
+  ], [{ code: '000300', name: '沪深300', type: 'broad', defaultPercentile: 50 }], new Date('2026-10-08T12:00:00'));
 
   assert.equal(indices[0].pe, 15);
   assert.equal(indices[0].pb, 1.6);
