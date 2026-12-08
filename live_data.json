@@ -291,13 +291,17 @@
             "low": 1.18,
             "price_source": "tencent_realtime_quote",
             "price_as_of": "2026-12-08 16:14:15",
-            "yield": null,
-            "impliedYield": null,
-            "yield_method": "no_cash_distribution_in_trailing_12m",
-            "trailing_12m_cash_per_unit": 0,
-            "distribution_count": 0,
-            "distribution_as_of": "",
-            "distribution_months": {}
+            "yield": 4.317,
+            "impliedYield": 4.317,
+            "yield_method": "trailing_12m_cash_distributions",
+            "trailing_12m_cash_per_unit": 0.0512,
+            "distribution_count": 3,
+            "distribution_as_of": "2026-11-17",
+            "distribution_months": {
+                "4": 0.470703,
+                "7": 0.261719,
+                "11": 0.267578
+            }
         },
         "512100": {
             "name": "中证1000ETF南方",
@@ -342,19 +346,19 @@
         "fallback": "null yield means no verified trailing cash distribution; the UI may show a clearly labelled planning assumption"
     },
     "data_quality": {
-        "generated_at": "2026-12-08 21:30:51",
+        "generated_at": "2026-12-08 23:43:02",
         "assets_checked": 18,
-        "unverified_stable_cashflow_count": 3,
-        "fetch_error_count": 1,
+        "unverified_stable_cashflow_count": 4,
+        "fetch_error_count": 0,
         "alerts": [
             {
                 "code": "511360",
                 "name": "短融 ETF",
                 "income_type": "cash_interest",
                 "declared_yield": 2.7,
-                "severity": "error",
-                "reason": "dividend_source_fetch_failed",
-                "detail": "<urlopen error _ssl.c:1001: The handshake operation timed out>"
+                "severity": "warning",
+                "reason": "no_verified_cash_distribution_in_trailing_12m",
+                "detail": "该资产近12个月在分红数据源中无真实现金分配记录，界面使用的收益率是规划假设，不是可核验的实际分红。"
             },
             {
                 "code": "512890",
