@@ -51,7 +51,7 @@ export function buildAssetsFromMarketData(assetConfigs = [], livePayload = {}, e
     const live = liveData[config.code] || {};
     const existing = existingAssets[config.code] || {};
     const role = ROLE_META[config.role] || { category: 'Other', bucket: 'growth', style: config.role || '其他' };
-    const liveYield = Number(live.yield);
+    const liveYield = live.yield;
     const hasVerifiedYield = Number.isFinite(liveYield) && liveYield >= 0;
     const liveMonths = live.distribution_months && Object.keys(live.distribution_months).length > 0
       ? live.distribution_months

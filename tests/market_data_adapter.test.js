@@ -42,6 +42,25 @@ test('资产适配器覆盖完整资产清单并优先使用验证后的收益�
   assert.equal(assets['518880'].targetIndexCode, null);
 });
 
+for (const [label, live, expectedYield, expectedQuality] of [
+  ['null', { yield: null }, 1.5, 'planning_assumption'],
+  ['字段缺失', {}, 1.5, 'planning_assumption'],
+  ['空字符串', { yield: '' }, 1.5, 'planning_assumption'],
+  ['负数', { yield: -1 }, 1.5, 'planning_assumption'],
+  ['数字 0', { yield: 0 }, 0, 'verified_trailing'],
+  ['正数', { yield: 2.31 }, 2.31, 'verified_trailing']
+]) {
+  test(`派息收益率为${label}时使用 ${expectedQuality}`, async () => {
+    const { buildAssetsFromMarketData } = await modulePromise;
+    const assets = buildAssetsFromMarketData(
+      [{ code: '510300', estimated_yield: 1.5 }],
+      { data: { '510300': live } }
+    );
+    const { yield: actualYield, dataQuality } = assets['510300'];
+    assert.deepEqual([actualYield, dataQuality], [expectedYield, expectedQuality]);
+  });
+}
+
 test('旧版资产池与新版代码集合不一致时使用当前基准权重，避免叠加超过100%', async () => {
   const { buildAssetsFromMarketData } = await modulePromise;
   const configs = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../assets.json'), 'utf8'));
