@@ -211,8 +211,13 @@ def data_freshness_label():
 def price_freshness_label():
     return data_freshness_label() if live_data_status == "cache" else "兜底估算值"
 
-def yield_freshness_label():
-    return f"近12个月现金分配数据 · {live_data_timestamp}" if live_data_status == "cache" and live_data_timestamp else "配置兜底规划值"
+def yield_source_label(code):
+    value = live_data.get(code, {}).get('yield') if assets_list else None
+    if not isinstance(value, (int, float)):
+        return "规划假设"
+    if isinstance(value, bool) or not np.isfinite(value) or value < 0:
+        return "未核实（行情值异常）"
+    return "已核实派息收益率"
 
 # 组装完整的资产配置参数
 ASSETS_CONFIG = {}
@@ -1615,7 +1620,7 @@ elif menu == "2. 资产配置与股息测算看板":
             <div style='font-size:0.82rem;color:#587084;'>仅随家庭收支、资产负债与保障信息变化；ETF 权重调整不会改写该分数。</div>
         </div>
         """, unsafe_allow_html=True)
-    st.caption(f"行情/股息率数据来源：{data_freshness_label()}")
+    st.caption(f"行情数据来源为{data_freshness_label()}。已核实派息收益率按近 12 个月的现金分配计算，规划假设采用配置值。")
     
     st.markdown("### 🛠️ 组合权重与股息率调整")
     
@@ -1650,9 +1655,9 @@ elif menu == "2. 资产配置与股息测算看板":
             # 同步回状态
             st.session_state[f"w_{code}"] = weight
             
-            # 股息率只读，在线抓取展示
+            # 逐项展示测算采用的收益率及其来源
             st.write(f"当前测算收益率: **{info['yield']:.2f}%**")
-            st.caption(f"收益率口径：{yield_freshness_label()}；不承诺分红或收益。")
+            st.caption(f"{yield_source_label(code)} · 不保证未来派息")
             
             weights[code] = weight
             yields[code] = info['yield']
@@ -1749,10 +1754,7 @@ elif menu == "2. 资产配置与股息测算看板":
         if detail.get('role') == 'hedge' or detail.get('income_type') == 'hedge':
             return '对冲资产'
         if detail.get('stableCashflow'):
-            yield_method = ASSETS_CONFIG.get(detail['code'], {}).get('yield_method')
-            if yield_method == 'trailing_12m_cash_distributions':
-                return '稳定现金流 · 真实分红'
-            return '稳定现金流 · 规划假设'
+            return '稳定现金流'
         return '非稳定现金流'
 
     # 资产角色/市场的分布统计
@@ -1812,7 +1814,7 @@ elif menu == "2. 资产配置与股息测算看板":
             '分配金额': f"{d['allocatedAmt']:.2f} 万元",
             '股息/预期回报': f"{d['yield']:.2f}% / {d['estimated_return']:.2f}%",
             '价格来源': price_freshness_label(),
-            '收益率口径': yield_freshness_label(),
+            '派息收益率来源': yield_source_label(d['code']),
             '预计年分红/利息': f"¥{d['expectedAnnualDiv']:,.0f}" if d['stableCashflow'] else "不计入",
             '定位与主要风险': f"🎯 {d['strategy_note']}  ⚠️ {d['risk_note']}"
         })

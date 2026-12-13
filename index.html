@@ -5258,6 +5258,9 @@ function App() {
               </div>
 
               {/* 资产列表 */}
+              <p style={{ color: '#CBD5E1', fontSize: '0.82rem', lineHeight: 1.6, margin: '0 0 10px' }}>
+                已核实派息收益率按近 12 个月的现金分配计算。规划假设采用配置值或手动填写的收益率。两者均不保证未来派息。
+              </p>
               <div className="table-container">
                 <table>
                   <thead>
@@ -5269,13 +5272,14 @@ function App() {
                       <th>市场</th>
                       <th>风格属性</th>
                       <th>配置权重 (%)</th>
-                      <th>预期股息率 (%)</th>
+                      <th>派息收益率 (%)</th>
                       <th>折合年分红 (元)</th>
                       <th>操作</th>
                     </tr>
                   </thead>
                   <tbody>
                     {Object.entries(state.board.assets).map(([code, asset]) => {
+                      const isVerifiedYield = asset.dataQuality === 'verified_trailing';
                       const annualDiv = (boardMetrics.investPrincipal * 10000) * ((asset.weight || 0) / 100.0) * ((asset.yield || 0) / 100.0);
                       const bucketTag = asset.bucket === 'safety' ? <span className="tag tag-green">🛡️ 防御桶</span> : (
                         asset.bucket === 'hedge' ? <span className="tag tag-purple">⚖️ 对冲桶</span> : <span className="tag tag-blue">🚀 成长桶</span>
@@ -5310,7 +5314,14 @@ function App() {
                               }}
                             />
                           </td>
-                          <td>{asset.yield}%</td>
+                          <td>
+                            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', whiteSpace: 'nowrap' }}>
+                              {asset.yield}%
+                              <span className={`tag ${isVerifiedYield ? 'tag-green' : 'tag-yellow'}`}>
+                                {isVerifiedYield ? '已核实' : '规划假设'}
+                              </span>
+                            </div>
+                          </td>
                           <td style={{ color: '#38BDF8' }}>¥{Math.round(annualDiv).toLocaleString()}</td>
                           <td>
                             <button 

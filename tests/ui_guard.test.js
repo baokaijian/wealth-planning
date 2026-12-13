@@ -16,6 +16,17 @@ test('无效组合UI状态不包含决策性结论或交易建议', () => {
   assert.equal(state.stressStatus, '不可判定');
 });
 
+test('资产看板逐项标注派息收益率来源，只有明确核实的记录显示已核实', () => {
+  const source = fs.readFileSync(path.join(projectRoot, 'scripts/app_jsx.js'), 'utf8');
+  const yieldCell = source.split('</td>').find(cell => cell.includes('{asset.yield}%'));
+  assert.match(source, /const isVerifiedYield = asset\.dataQuality === 'verified_trailing'/);
+  assert.match(yieldCell, /\{isVerifiedYield \? '已核实' : '规划假设'\}/);
+
+  const streamlit = fs.readFileSync(path.join(projectRoot, 'app.py'), 'utf8');
+  assert.match(streamlit, /st\.caption\(f".*yield_source_label\(code\)/);
+  assert.match(streamlit, /'派息收益率来源': yield_source_label\(d\['code'\]\)/);
+});
+
 test('现金缓冲池提供三步引导、快捷值和标准压力情景', () => {
   const source = fs.readFileSync(path.join(projectRoot, 'scripts/app_jsx.js'), 'utf8');
   const streamlit = fs.readFileSync(path.join(projectRoot, 'app.py'), 'utf8');
