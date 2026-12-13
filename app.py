@@ -2045,15 +2045,16 @@ elif menu == "4. 估值温度计与测算工具":
 
     if has_selected_valuation_history:
         window_label = "样本不足（中性50%，不择时）" if not has_selected_percentile_history else ("近三年" if res.get('percentileWindow') == '3y' else res.get('percentileWindow', '本地历史'))
-        source_label = "已验证指数基本面" if res.get('valuationSource') == 'verified_index_fundamentals' else "本地估值历史"
+        source_label = res.get('valuationSource') or "本地估值历史"
+        method_label = "计算用股本" if source_label == "中证指数月报" else "市值加权"
         as_of_raw = res.get('asOf')
         stale_days = res.get('staleDays')
         stale_note = (
-            f"｜⚠️ 已滞后 {stale_days} 天，定投系数强制回到 1.0x"
+            f"｜⚠️ 较行情快照滞后 {stale_days} 天，定投系数强制回到 1.0x"
             if res.get('isStale')
-            else (f"｜估值数据滞后 {stale_days} 天" if isinstance(stale_days, int) and stale_days > 7 else "")
+            else (f"｜较行情快照滞后 {stale_days} 天" if isinstance(stale_days, int) and stale_days > 7 else "")
         )
-        st.caption(f"数据日期：{as_of_raw or '--'}｜百分位窗口：{window_label}｜口径：市值加权｜来源：{source_label}{stale_note}")
+        st.caption(f"数据日期：{as_of_raw or '--'}｜百分位窗口：{window_label}｜口径：{method_label}｜来源：{source_label}{stale_note}")
     else:
         st.caption("当前指数缺少可验证估值历史，因此不展示 PE/PB 百分位，也不生成估值判断。")
 

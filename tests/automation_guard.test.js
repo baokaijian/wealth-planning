@@ -14,5 +14,7 @@ test('行情工作流在收盘后主更新并安排晚间补跑', () => {
   assert.match(workflow, /timeout-minutes: 30/);
   assert.match(workflow, /permissions:\n\s+contents: write/);
   assert.match(workflow, /concurrency:/);
-  assert.match(workflow, /git add live_data\.json strategy_presets\.json/);
+  assert.match(workflow, /python update_valuations\.py[\s\S]*python scheduled_update\.py/);
+  assert.match(workflow, /git add live_data\.json strategy_presets\.json valuation_history\.json/);
+  assert.match(workflow, /steps\.valuations\.outcome == 'failure'/);
 });

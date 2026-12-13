@@ -107,7 +107,6 @@ function App() {
   const [marketSnapshot, setMarketSnapshot] = useState({
     status: 'fallback',
     asOf: null,
-    valuationAsOf: null,
     indices: THERMOMETER_INDICES,
     message: '正在读取仓库内最新缓存数据'
   });
@@ -153,7 +152,6 @@ function App() {
     ]).then(([assetConfigs, livePayload, valuationHistory]) => {
       if (cancelled) return;
       const indices = buildValuationIndices(valuationHistory, THERMOMETER_INDICES);
-      const valuationDates = indices.map(item => item.valuationAsOf).filter(Boolean).sort();
       setState(prev => ({
         ...prev,
         board: {
@@ -164,7 +162,6 @@ function App() {
       setMarketSnapshot({
         status: livePayload.status === 'success' ? 'current' : 'fallback',
         asOf: livePayload.timestamp || null,
-        valuationAsOf: valuationDates.at(-1) || null,
         indices,
         message: livePayload.status === 'success' ? '已载入仓库最新市场缓存' : '市场缓存状态异常，部分字段使用规划假设'
       });
@@ -205,6 +202,8 @@ function App() {
   }, [state.thermometer?.percentileOverrides, activeThermometerIndex]);
 
   const thermometerMetrics = useMemo(() => calculateThermometerSignal(activePercentile), [activePercentile]);
+  const manualPercentile = state.thermometer?.percentileOverrides?.[activeThermometerIndex.code] !== undefined;
+  const noRank = !manualPercentile && (!activeThermometerIndex.hasSufficientHistory || activeThermometerIndex.isStale);
 
   // 多目标资源挤占推演 (P1-5)
   const totalPrincipalYuan = (state.board.principal ?? 0) * 10000;
@@ -2727,11 +2726,13 @@ function App() {
                 <div className="card-title">
                   <span>🌡️ 估值温度计与卖出侧纪律闭环 (12大核心指数监测)</span>
                   <span className="tag" style={{ background: thermometerMetrics.tier.color, color: '#FFF' }}>
-                    {activeThermometerIndex.name}：{thermometerMetrics.tier.label} ({thermometerMetrics.percentile}%)
+                    {activeThermometerIndex.name} · {noRank ? '暂无可用分位' : manualPercentile ? '手动模拟' : thermometerMetrics.tier.label}
                   </span>
                 </div>
-                <span className={`tag ${marketSnapshot.status === 'current' ? 'tag-green' : 'tag-yellow'}`}>
-                  {marketSnapshot.message}{marketSnapshot.valuationAsOf ? ` · 估值截至 ${marketSnapshot.valuationAsOf}` : ''}
+                <span className={`tag ${marketSnapshot.status === 'current' && activeThermometerIndex.staleDays <= 7 ? 'tag-green' : 'tag-yellow'}`}>
+                  {activeThermometerIndex.valuationAsOf
+                    ? `${activeThermometerIndex.valuationSource} · 估值截至 ${activeThermometerIndex.valuationAsOf}`
+                    : marketSnapshot.message}
                 </span>
               </div>
 
@@ -2752,7 +2753,7 @@ function App() {
                   </select>
                   <div style={{ fontSize: '0.75rem', color: '#94A3B8', marginTop: '4px' }}>
                     PE: {activeThermometerIndex.pe ?? '—'} | PB: {activeThermometerIndex.pb ?? '—'} | 股息率: {activeThermometerIndex.dividendYield ?? '—'}%
-                    {' · '}PE分位: {activeThermometerIndex.pePercentile ?? '—'}% | PB分位: {activeThermometerIndex.pbPercentile ?? '—'}%
+                    {' · '}PE分位: {activeThermometerIndex.pePercentile == null ? '—' : `${activeThermometerIndex.pePercentile}%`} | PB分位: {activeThermometerIndex.pbPercentile == null ? '—' : `${activeThermometerIndex.pbPercentile}%`}
                     {' · '}{activeThermometerIndex.desc}
                   </div>
                   {activeThermometerIndex.isStale && (
@@ -2762,14 +2763,14 @@ function App() {
                   )}
                   {activeThermometerIndex.hasSufficientHistory === false && (
                     <div style={{ fontSize: '0.75rem', color: '#FBBF24', marginTop: 6 }}>
-                      ⚠️ 已更新当前 PE/PB/股息率，但三年历史样本不足；百分位保持中性 50%，不据此放大或缩小定投。
+                      ⚠️ 同来源、同口径的历史样本不足。50% 为中性占位值，不能据此判断高估或低估。
                     </div>
                   )}
                 </div>
 
                 <div className="form-group">
                   <label className="form-label">
-                    历史估值分位数调节：<strong>{thermometerMetrics.percentile}%</strong> (动态定投倍数: <strong style={{ color: '#10B981' }}>{thermometerMetrics.dcaMultiplier || thermometerMetrics.dcaFactor || 1.0}x</strong>)
+                    {manualPercentile ? '手动模拟分位' : noRank ? '中性占位' : '历史估值分位'} <strong>{thermometerMetrics.percentile}%</strong> (动态定投倍数: <strong style={{ color: '#10B981' }}>{thermometerMetrics.dcaMultiplier || thermometerMetrics.dcaFactor || 1.0}x</strong>)
                   </label>
                   <input 
                     type="range" 
@@ -2801,7 +2802,7 @@ function App() {
               </div>
 
               {/* 纪律指导与大额资金转入安全校验 (P2-1) */}
-              <div style={{ background: 'rgba(255,255,255,0.04)', padding: '16px', borderRadius: '10px', border: `1px solid ${thermometerMetrics.tier.color}`, marginBottom: '20px' }}>
+              {!noRank && <div style={{ background: 'rgba(255,255,255,0.04)', padding: '16px', borderRadius: '10px', border: `1px solid ${thermometerMetrics.tier.color}`, marginBottom: '20px' }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
                   <div style={{ fontSize: '1rem', fontWeight: 700, color: thermometerMetrics.tier.color }}>
                     📢 当前状态操作纪律：{thermometerMetrics.tier.label}（定投步长放大系数: {thermometerMetrics.dcaMultiplier || thermometerMetrics.dcaFactor || 1.0}x）
@@ -2818,7 +2819,7 @@ function App() {
                 <div style={{ marginTop: '8px', fontSize: '0.82rem', color: '#FBBF24', fontWeight: 600 }}>
                   {thermometerMetrics.rebalanceAdvice}
                 </div>
-              </div>
+              </div>}
 
               {/* P2-2: 持仓账本与估值温度计信号再平衡联动表 */}
               <div style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '10px' }}>
@@ -2844,10 +2845,10 @@ function App() {
                       const holding = state.thermometer?.userHoldings?.[code] ?? 10.0;
                       const targetIdxCode = asset.targetIndexCode || 'H30269';
                       const idxObj = marketSnapshot.indices.find(i => i.code === targetIdxCode) || marketSnapshot.indices[0];
-                      const idxPercentile = (state.thermometer?.percentileOverrides && state.thermometer.percentileOverrides[targetIdxCode] !== undefined) 
-                        ? state.thermometer.percentileOverrides[targetIdxCode] 
-                        : idxObj.defaultPercentile;
+                      const isManual = state.thermometer?.percentileOverrides?.[targetIdxCode] !== undefined;
+                      const idxPercentile = isManual ? state.thermometer.percentileOverrides[targetIdxCode] : idxObj.defaultPercentile;
                       const sig = calculateThermometerSignal(idxPercentile);
+                      const hasRank = isManual || (idxObj.hasSufficientHistory && !idxObj.isStale);
 
                       const totalHolding = Object.values(state.thermometer?.userHoldings || {}).reduce((a, b) => a + Number(b || 0), 0);
                       const currentPct = totalHolding > 0 ? (holding / totalHolding * 100) : 0;
@@ -2858,11 +2859,11 @@ function App() {
                           <td><code>{code}</code></td>
                           <td><strong>{asset.name}</strong></td>
                           <td><span className="tag tag-blue">{idxObj.name}</span></td>
-                          <td>{idxPercentile}%</td>
+                          <td>{hasRank ? `${idxPercentile}%` : '—'}</td>
                           <td>
-                            <span className="tag" style={{ background: sig.tier.color, color: '#FFF' }}>
-                              {sig.tier.label}
-                            </span>
+                            {hasRank ? <span className="tag" style={{ background: sig.tier.color, color: '#FFF' }}>
+                              {isManual ? '手动模拟' : sig.tier.label}
+                            </span> : '暂无分位'}
                           </td>
                           <td>{asset.weight}%</td>
                           <td>
@@ -2886,9 +2887,9 @@ function App() {
                           </td>
                           <td>{currentPct.toFixed(1)}%</td>
                           <td>
-                            {sig.isOverheated ? (
+                            {hasRank && sig.isOverheated ? (
                               <span style={{ color: '#F87171', fontWeight: 600 }}>建议按月度 3 次分批将成长类持仓再平衡回目标权重</span>
-                            ) : (sig.isDeepLow ? (
+                            ) : (hasRank && sig.isDeepLow ? (
                               <span style={{ color: '#34D399', fontWeight: 600 }}>定投倍数放大 1.8x 建仓</span>
                             ) : (
                               <span style={{ color: '#94A3B8' }}>{diffPct > 3 ? `偏高 ${diffPct.toFixed(1)}%` : (diffPct < -3 ? `偏低 ${Math.abs(diffPct).toFixed(1)}%` : '持仓平衡')}</span>

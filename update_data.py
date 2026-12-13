@@ -4,6 +4,8 @@ import re
 import urllib.request
 from datetime import datetime, timedelta
 
+from update_valuations import freshness, today_cn
+
 
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 ASSETS_PATH = os.path.join(SCRIPT_DIR, "assets.json")
@@ -209,60 +211,12 @@ def build_data_quality_report(assets, records, fetch_errors):
 
 
 def valuation_freshness_report():
-    """检查 valuation_history.json 的估值数据新鲜度，返回结构化报告。
-
-    估值历史当前为半手动维护（无自动化抓取源），因此至少要让管线显式报告滞后，
-    避免用户在不知情的情况下基于过期的百分位做判断。
-    """
-    valuation_path = os.path.join(SCRIPT_DIR, "valuation_history.json")
-    if not os.path.exists(valuation_path):
-        return {
-            "status": "missing",
-            "detail": "valuation_history.json 不存在，估值温度计将保持 1.0x 基础计划。",
-        }
+    """以各指数最近数据日中最旧的一项确定告警级别。"""
     try:
-        with open(valuation_path, "r", encoding="utf-8") as file:
-            records = json.load(file)
-    except (OSError, ValueError) as error:
-        return {"status": "error", "detail": f"valuation_history.json 解析失败：{error}"}
-
-    if not records:
-        return {"status": "missing", "detail": "valuation_history.json 为空。"}
-
-    max_by_index = {}
-    latest_overall = None
-    for record in records:
-        index_code = record.get("index_code")
-        date = record.get("date")
-        if not index_code or not date:
-            continue
-        try:
-            parsed = datetime.strptime(date, "%Y-%m-%d")
-        except (TypeError, ValueError):
-            continue
-        if max_by_index.get(index_code) is None or parsed > max_by_index[index_code]:
-            max_by_index[index_code] = parsed
-        if latest_overall is None or parsed > latest_overall:
-            latest_overall = parsed
-
-    if latest_overall is None:
-        return {"status": "missing", "detail": "valuation_history.json 缺少可用日期字段。"}
-
-    today = datetime.now()
-    stale_days = (today - latest_overall).days
-    status = "stale" if stale_days > 21 else ("aging" if stale_days > 7 else "fresh")
-    return {
-        "status": status,
-        "latest_date": latest_overall.strftime("%Y-%m-%d"),
-        "stale_days": stale_days,
-        "indices": sorted(max_by_index.keys()),
-        "detail": (
-            f"估值历史最新日期 {latest_overall.strftime('%Y-%m-%d')}，距今 {stale_days} 天。"
-            "超过 7 天建议人工核对，超过 21 天百分位判断可能失真。"
-            if status != "fresh"
-            else f"估值历史最新日期 {latest_overall.strftime('%Y-%m-%d')}，数据较新。"
-        ),
-    }
+        with open(os.path.join(SCRIPT_DIR, "valuation_history.json"), encoding="utf-8") as file:
+            return freshness(json.load(file), today_cn())
+    except (OSError, KeyError, TypeError, ValueError) as error:
+        return {"status": "error", "detail": f"估值历史校验失败：{error}"}
 
 
 def fetch_live_data():

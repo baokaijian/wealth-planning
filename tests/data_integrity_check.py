@@ -1,22 +1,20 @@
 import json
+import sys
 from datetime import datetime
 from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from update_valuations import METRICS, URLS, freshness, percentiles, today_cn, validate
+
 REQUIRED_ASSET_FIELDS = {
     "code", "name", "type", "role", "target_index_code", "market",
     "volatility_level", "income_type", "rebalance_band", "weight",
     "estimated_yield", "estimated_return", "distribution_months",
     "strategy_note", "risk_note"
 }
-VERIFIED_VALUATION_CODES = {
-    "000015", "000300", "000510", "000905", "000688", "932039", "H30269", "HSHYLV"
-}
-VERIFIED_PERCENTILE_FIELDS = {
-    "pe_percentile_3y", "pb_percentile_3y", "dividend_yield_percentile_3y"
-}
-NEUTRAL_CURRENT_ONLY_CODES = {"000852", "HKTECH", "NDX"}
+VERIFIED_PERCENTILE_FIELDS = {key + "_percentile_3y" for key in METRICS}
 RISK_PREMIUM_OBSERVATION_ASSETS = {
     "512100": ("small_cap", "000852"),
     "513180": ("china_offshore_growth", "HKTECH"),
@@ -78,7 +76,17 @@ def main():
             errors.append(f"live_data.json 最旧行情已滞后 {oldest_quote_age} 天，自动更新可能已停止")
         elif oldest_quote_age > 4:
             warnings.append(f"live_data.json 最旧行情已滞后 {oldest_quote_age} 天，请确认是否处于长假/休市")
+    today = today_cn()
+    seen = set()
     for index, item in enumerate(history):
+        try:
+            validate(item, today)
+        except (ValueError, KeyError, TypeError) as exc:
+            errors.append(f"valuation_history[{index}] {exc}")
+        key = (item.get("index_code"), item.get("date"))
+        if key in seen:
+            errors.append(f"重复估值 {key}")
+        seen.add(key)
         if not item.get("index_code") or not item.get("date"):
             errors.append(f"valuation_history[{index}] 缺少 index_code/date")
         for field in VERIFIED_PERCENTILE_FIELDS & set(item):
@@ -104,30 +112,27 @@ def main():
     missing_target_history = asset_targets - history_codes
     if missing_target_history:
         errors.append(f"估值历史缺少目标指数: {sorted(missing_target_history)}")
-    latest_verified = {
-        code: max((item for item in history if item.get("index_code") == code), key=lambda item: item.get("date", ""), default={})
-        for code in VERIFIED_VALUATION_CODES
-    }
-    for code, item in latest_verified.items():
-        if not item.get("date") or not VERIFIED_PERCENTILE_FIELDS <= set(item):
-            errors.append(f"{code} 缺少已核验估值日期或三年百分位")
-    for code in NEUTRAL_CURRENT_ONLY_CODES:
-        item = max((row for row in history if row.get("index_code") == code), key=lambda row: row.get("date", ""), default={})
-        if item.get("percentile_window") != "insufficient_history_neutral":
-            errors.append(f"{code} 历史样本不足时必须使用中性估值标记")
-        if any(float(item.get(field, -1)) != 50.0 for field in VERIFIED_PERCENTILE_FIELDS):
-            errors.append(f"{code} 历史样本不足时百分位必须固定为50")
-    # 估值新鲜度：估值历史为半手动维护，滞后要显式告警，但不要因运营滞后阻断数据正确性检查。
-    _latest_date = max((item.get("date", "") for item in history if item.get("date")), default="")
-    if _latest_date:
-        try:
-            _stale_days = (datetime.now() - datetime.strptime(_latest_date, "%Y-%m-%d")).days
-            if _stale_days > 21:
-                warnings.append(f"估值历史滞后 {_stale_days} 天（最新 {_latest_date}），百分位判断可能失真，请补充估值数据源/更新管线")
-            elif _stale_days > 7:
-                warnings.append(f"估值历史滞后 {_stale_days} 天（最新 {_latest_date}），建议尽快更新")
-        except (TypeError, ValueError):
-            pass
+    if errors:
+        print("\n".join(errors))
+        return 1
+    for code, url in URLS.items():
+        rows = [r for r in history if r["index_code"] == code]
+        if not rows:
+            errors.append(f"{code} 缺少估值记录")
+            continue
+        item = max(rows, key=lambda r: r["date"])
+        if item.get("source_url") != url or not item.get("valuation_source") or not item.get("valuation_method"):
+            errors.append(f"{code} 缺少可核实的估值来源或口径")
+            continue
+        for field, value in percentiles(item, rows).items():
+            if item.get(field) != value:
+                errors.append(f"{code} 估值样本或分位不一致：{field}")
+    if not errors:
+        report = freshness(history, today)
+        if report["status"] != "fresh":
+            warnings.append("指数估值：" + report["detail"])
+        if live.get("valuation_freshness", {}).get("dates_by_index") != report["dates_by_index"]:
+            errors.append("live_data.json 中各指数估值日期与估值历史不符")
     if not rules.get("family_risk") or not rules.get("concentration"):
         errors.append("planning_rules.json 缺少 family_risk/concentration")
     if set(preset_items) != {"conservative", "balanced", "aggressive"}:
