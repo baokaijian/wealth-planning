@@ -11840,5 +11840,35 @@
     "pe_percentile_3y": 50.0,
     "pb_percentile_3y": 50.0,
     "dividend_yield_percentile_3y": 50.0
+  },
+  {
+    "date": "2026-12-18",
+    "index_code": "HKTECH",
+    "pe": 16.58,
+    "pb": 1.73,
+    "dividend_yield": 1.32,
+    "valuation_source": "乐咕乐股",
+    "source_url": "https://www.legulegu.com/stockdata/hk-index-overview",
+    "valuation_method": "market_cap_weighted",
+    "percentile_window": "insufficient_history_neutral",
+    "percentile_observation_count": 4,
+    "pe_percentile_3y": 50.0,
+    "pb_percentile_3y": 50.0,
+    "dividend_yield_percentile_3y": 50.0
+  },
+  {
+    "date": "2026-12-18",
+    "index_code": "HSHYLV",
+    "pe": 8.09,
+    "pb": 0.79,
+    "dividend_yield": 6.29,
+    "valuation_source": "乐咕乐股",
+    "source_url": "https://www.legulegu.com/stockdata/hk-index-overview",
+    "valuation_method": "market_cap_weighted",
+    "percentile_window": "insufficient_history_neutral",
+    "percentile_observation_count": 4,
+    "pe_percentile_3y": 50.0,
+    "pb_percentile_3y": 50.0,
+    "dividend_yield_percentile_3y": 50.0
   }
 ]
