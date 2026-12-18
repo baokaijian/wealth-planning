@@ -72,7 +72,7 @@
     }
   },
   "backtest": {
-    "generated_at": "2026-12-17T18:01:32+00:00",
+    "generated_at": "2026-12-18T15:55:05+00:00",
     "methodology": {
       "history": "public daily forward-adjusted closing prices",
       "return_scope": "adjusted-price total-return proxy before investor taxes",
@@ -85,223 +85,223 @@
     "data_ranges": {
       "511880": {
         "start_date": "2024-04-30",
-        "end_date": "2026-12-17",
-        "observations": 640
+        "end_date": "2026-12-18",
+        "observations": 641
       },
       "511360": {
         "start_date": "2024-04-30",
-        "end_date": "2026-12-17",
-        "observations": 640
+        "end_date": "2026-12-18",
+        "observations": 641
       },
       "512890": {
         "start_date": "2024-04-30",
-        "end_date": "2026-12-17",
-        "observations": 640
+        "end_date": "2026-12-18",
+        "observations": 641
       },
       "510880": {
         "start_date": "2024-04-30",
-        "end_date": "2026-12-17",
-        "observations": 640
+        "end_date": "2026-12-18",
+        "observations": 641
       },
       "561960": {
-        "start_date": "2024-04-30",
-        "end_date": "2026-12-17",
+        "start_date": "2024-05-06",
+        "end_date": "2026-12-18",
         "observations": 640
       },
       "513530": {
         "start_date": "2024-04-30",
-        "end_date": "2026-12-17",
-        "observations": 640
+        "end_date": "2026-12-18",
+        "observations": 641
       },
       "510300": {
         "start_date": "2024-04-30",
-        "end_date": "2026-12-17",
-        "observations": 640
+        "end_date": "2026-12-18",
+        "observations": 641
       },
       "563360": {
         "start_date": "2024-10-15",
-        "end_date": "2026-12-17",
-        "observations": 531
+        "end_date": "2026-12-18",
+        "observations": 532
       },
       "510500": {
         "start_date": "2024-04-30",
-        "end_date": "2026-12-17",
-        "observations": 640
+        "end_date": "2026-12-18",
+        "observations": 641
       },
       "588000": {
         "start_date": "2024-04-30",
-        "end_date": "2026-12-17",
-        "observations": 640
+        "end_date": "2026-12-18",
+        "observations": 641
       },
       "513500": {
         "start_date": "2024-04-30",
-        "end_date": "2026-12-17",
-        "observations": 640
+        "end_date": "2026-12-18",
+        "observations": 641
       },
       "513100": {
         "start_date": "2024-04-30",
-        "end_date": "2026-12-17",
-        "observations": 640
+        "end_date": "2026-12-18",
+        "observations": 641
       },
       "518880": {
         "start_date": "2024-04-30",
-        "end_date": "2026-12-17",
-        "observations": 640
+        "end_date": "2026-12-18",
+        "observations": 641
       },
       "511520": {
         "start_date": "2024-04-30",
-        "end_date": "2026-12-17",
-        "observations": 640
+        "end_date": "2026-12-18",
+        "observations": 641
       },
       "511010": {
         "start_date": "2024-04-30",
-        "end_date": "2026-12-17",
-        "observations": 640
+        "end_date": "2026-12-18",
+        "observations": 641
       },
       "508099": {
-        "start_date": "2024-04-30",
-        "end_date": "2026-12-17",
+        "start_date": "2024-05-06",
+        "end_date": "2026-12-18",
         "observations": 640
       },
       "512100": {
         "start_date": "2024-04-30",
-        "end_date": "2026-12-17",
-        "observations": 640
+        "end_date": "2026-12-18",
+        "observations": 641
       },
       "513180": {
         "start_date": "2021-05-25",
-        "end_date": "2026-12-17",
-        "observations": 1352
+        "end_date": "2026-12-18",
+        "observations": 1353
       }
     },
     "quote_alignment_check": {
       "status": "passed",
       "compared_assets": 18,
-      "max_absolute_difference_pct": 0.0,
+      "max_absolute_difference_pct": 0.2817,
       "details": {
         "511880": {
-          "history_end": "2026-12-17",
-          "history_close": 101.057,
-          "quote_price": 101.057,
+          "history_end": "2026-12-18",
+          "history_close": 101.07,
+          "quote_price": 101.067,
           "same_trading_date": true,
-          "absolute_difference_pct": 0.0
+          "absolute_difference_pct": 0.003
         },
         "511360": {
-          "history_end": "2026-12-17",
-          "history_close": 114.289,
-          "quote_price": 114.289,
+          "history_end": "2026-12-18",
+          "history_close": 114.3,
+          "quote_price": 114.298,
           "same_trading_date": true,
-          "absolute_difference_pct": 0.0
+          "absolute_difference_pct": 0.0017
         },
         "512890": {
-          "history_end": "2026-12-17",
-          "history_close": 1.231,
-          "quote_price": 1.231,
+          "history_end": "2026-12-18",
+          "history_close": 1.24,
+          "quote_price": 1.237,
           "same_trading_date": true,
-          "absolute_difference_pct": 0.0
+          "absolute_difference_pct": 0.2419
         },
         "510880": {
-          "history_end": "2026-12-17",
-          "history_close": 3.43,
-          "quote_price": 3.43,
+          "history_end": "2026-12-18",
+          "history_close": 3.45,
+          "quote_price": 3.45,
           "same_trading_date": true,
           "absolute_difference_pct": 0.0
         },
         "561960": {
-          "history_end": "2026-12-17",
-          "history_close": 1.28,
-          "quote_price": 1.28,
+          "history_end": "2026-12-18",
+          "history_close": 1.287,
+          "quote_price": 1.287,
           "same_trading_date": true,
           "absolute_difference_pct": 0.0
         },
         "513530": {
-          "history_end": "2026-12-17",
-          "history_close": 1.457,
-          "quote_price": 1.457,
+          "history_end": "2026-12-18",
+          "history_close": 1.46,
+          "quote_price": 1.461,
           "same_trading_date": true,
-          "absolute_difference_pct": 0.0
+          "absolute_difference_pct": 0.0685
         },
         "510300": {
-          "history_end": "2026-12-17",
-          "history_close": 4.069,
-          "quote_price": 4.069,
+          "history_end": "2026-12-18",
+          "history_close": 4.08,
+          "quote_price": 4.078,
           "same_trading_date": true,
-          "absolute_difference_pct": 0.0
+          "absolute_difference_pct": 0.049
         },
         "563360": {
-          "history_end": "2026-12-17",
-          "history_close": 1.091,
-          "quote_price": 1.091,
+          "history_end": "2026-12-18",
+          "history_close": 1.09,
+          "quote_price": 1.09,
           "same_trading_date": true,
           "absolute_difference_pct": 0.0
         },
         "510500": {
-          "history_end": "2026-12-17",
-          "history_close": 6.585,
-          "quote_price": 6.585,
+          "history_end": "2026-12-18",
+          "history_close": 6.52,
+          "quote_price": 6.517,
           "same_trading_date": true,
-          "absolute_difference_pct": 0.0
+          "absolute_difference_pct": 0.046
         },
         "588000": {
-          "history_end": "2026-12-17",
-          "history_close": 1.416,
+          "history_end": "2026-12-18",
+          "history_close": 1.42,
           "quote_price": 1.416,
           "same_trading_date": true,
-          "absolute_difference_pct": 0.0
+          "absolute_difference_pct": 0.2817
         },
         "513500": {
-          "history_end": "2026-12-17",
-          "history_close": 2.518,
-          "quote_price": 2.518,
+          "history_end": "2026-12-18",
+          "history_close": 2.52,
+          "quote_price": 2.52,
           "same_trading_date": true,
           "absolute_difference_pct": 0.0
         },
         "513100": {
-          "history_end": "2026-12-17",
-          "history_close": 2.108,
-          "quote_price": 2.108,
+          "history_end": "2026-12-18",
+          "history_close": 2.15,
+          "quote_price": 2.145,
           "same_trading_date": true,
-          "absolute_difference_pct": 0.0
+          "absolute_difference_pct": 0.2326
         },
         "518880": {
-          "history_end": "2026-12-17",
-          "history_close": 7.557,
-          "quote_price": 7.557,
+          "history_end": "2026-12-18",
+          "history_close": 7.52,
+          "quote_price": 7.523,
           "same_trading_date": true,
-          "absolute_difference_pct": 0.0
+          "absolute_difference_pct": 0.0399
         },
         "511520": {
-          "history_end": "2026-12-17",
-          "history_close": 119.938,
-          "quote_price": 119.938,
+          "history_end": "2026-12-18",
+          "history_close": 119.6,
+          "quote_price": 119.604,
           "same_trading_date": true,
-          "absolute_difference_pct": 0.0
+          "absolute_difference_pct": 0.0033
         },
         "511010": {
-          "history_end": "2026-12-17",
-          "history_close": 142.14,
-          "quote_price": 142.14,
+          "history_end": "2026-12-18",
+          "history_close": 142.01,
+          "quote_price": 142.013,
           "same_trading_date": true,
-          "absolute_difference_pct": 0.0
+          "absolute_difference_pct": 0.0021
         },
         "508099": {
-          "history_end": "2026-12-17",
-          "history_close": 1.123,
-          "quote_price": 1.123,
+          "history_end": "2026-12-18",
+          "history_close": 1.109,
+          "quote_price": 1.109,
           "same_trading_date": true,
           "absolute_difference_pct": 0.0
         },
         "512100": {
-          "history_end": "2026-12-17",
-          "history_close": 2.531,
-          "quote_price": 2.531,
+          "history_end": "2026-12-18",
+          "history_close": 2.5,
+          "quote_price": 2.5,
           "same_trading_date": true,
           "absolute_difference_pct": 0.0
         },
         "513180": {
-          "history_end": "2026-12-17",
-          "history_close": 0.446,
-          "quote_price": 0.446,
+          "history_end": "2026-12-18",
+          "history_close": 0.442,
+          "quote_price": 0.442,
           "same_trading_date": true,
           "absolute_difference_pct": 0.0
         }
@@ -311,37 +311,37 @@
       "conservative": {
         "name": "保守型现金流策略",
         "start_date": "2024-10-15",
-        "end_date": "2026-12-17",
-        "trading_days": 531,
-        "total_return_pct": 15.99,
-        "cagr_pct": 7.07,
-        "annualized_volatility_pct": 8.59,
+        "end_date": "2026-12-18",
+        "trading_days": 532,
+        "total_return_pct": 16.22,
+        "cagr_pct": 7.16,
+        "annualized_volatility_pct": 8.58,
         "max_drawdown_pct": -6.29,
-        "ending_value_from_100": 115.99,
+        "ending_value_from_100": 116.22,
         "estimated_total_cost_from_100": 0.0321
       },
       "balanced": {
         "name": "均衡型增长配置",
         "start_date": "2024-10-15",
-        "end_date": "2026-12-17",
-        "trading_days": 531,
-        "total_return_pct": 19.13,
-        "cagr_pct": 8.4,
-        "annualized_volatility_pct": 11.48,
+        "end_date": "2026-12-18",
+        "trading_days": 532,
+        "total_return_pct": 19.43,
+        "cagr_pct": 8.51,
+        "annualized_volatility_pct": 11.47,
         "max_drawdown_pct": -10.46,
-        "ending_value_from_100": 119.13,
+        "ending_value_from_100": 119.43,
         "estimated_total_cost_from_100": 0.0322
       },
       "aggressive": {
         "name": "积极型成长突破",
         "start_date": "2024-10-15",
-        "end_date": "2026-12-17",
-        "trading_days": 531,
-        "total_return_pct": 24.55,
-        "cagr_pct": 10.64,
-        "annualized_volatility_pct": 14.98,
+        "end_date": "2026-12-18",
+        "trading_days": 532,
+        "total_return_pct": 25.0,
+        "cagr_pct": 10.81,
+        "annualized_volatility_pct": 14.97,
         "max_drawdown_pct": -15.57,
-        "ending_value_from_100": 124.55,
+        "ending_value_from_100": 125.0,
         "estimated_total_cost_from_100": 0.0322
       }
     }
