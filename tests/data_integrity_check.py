@@ -64,6 +64,58 @@ def main():
             errors.append(f"live_data.json {code} 缺少价格时间")
         if record.get("yield_method") == "implied_from_reference_distribution":
             errors.append(f"live_data.json {code} 仍使用参考价格反推收益率")
+        if "trailing_12m_distributions" in record:
+            trailing_events = record.get("trailing_12m_distributions")
+            if not isinstance(trailing_events, list):
+                errors.append(f"live_data.json {code} trailing_12m_distributions 必须为数组")
+            else:
+                if len(trailing_events) != record.get("distribution_count"):
+                    errors.append(f"live_data.json {code} distribution_count 与 trailing_12m_distributions 数量不一致")
+                seen_trailing = set()
+                for idx, ev in enumerate(trailing_events):
+                    ex_d = ev.get("ex_date") if isinstance(ev, dict) else None
+                    cash_v = ev.get("cash_per_unit") if isinstance(ev, dict) else None
+                    src = ev.get("source") if isinstance(ev, dict) else None
+                    if not isinstance(ex_d, str) or len(ex_d) != 10:
+                        errors.append(f"live_data.json {code} trailing_12m_distributions[{idx}] 缺少合法 ex_date")
+                    if isinstance(cash_v, bool) or not isinstance(cash_v, (int, float)) or cash_v <= 0:
+                        errors.append(f"live_data.json {code} trailing_12m_distributions[{idx}] 缺少正数 cash_per_unit")
+                    if not isinstance(src, str) or not src.strip():
+                        errors.append(f"live_data.json {code} trailing_12m_distributions[{idx}] 缺少来源 source")
+                    if isinstance(ex_d, str) and isinstance(cash_v, (int, float)) and not isinstance(cash_v, bool):
+                        dedup_key = (ex_d, round(float(cash_v), 6))
+                        if dedup_key in seen_trailing:
+                            errors.append(f"live_data.json {code} trailing_12m_distributions 存在重复事件 {dedup_key}")
+                        seen_trailing.add(dedup_key)
+        if record.get("distribution_coverage_incomplete"):
+            warnings.append(
+                f"live_data.json {code} 分红覆盖不完整（{record.get('distribution_fetch_status', 'unknown')}），已保留365天内已核实历史分红明细"
+            )
+    if "verified_distributions" in live:
+        verified_map = live.get("verified_distributions")
+        if not isinstance(verified_map, dict):
+            errors.append("live_data.json verified_distributions 必须为对象")
+        else:
+            for code, ev_list in verified_map.items():
+                if not isinstance(ev_list, list):
+                    errors.append(f"live_data.json verified_distributions[{code}] 必须为数组")
+                    continue
+                seen_keys = set()
+                for idx, ev in enumerate(ev_list):
+                    ex_d = ev.get("ex_date") if isinstance(ev, dict) else None
+                    cash_v = ev.get("cash_per_unit") if isinstance(ev, dict) else None
+                    src = ev.get("source") if isinstance(ev, dict) else None
+                    if not isinstance(ex_d, str) or len(ex_d) != 10:
+                        errors.append(f"live_data.json verified_distributions[{code}][{idx}] 缺少合法 ex_date")
+                    if isinstance(cash_v, bool) or not isinstance(cash_v, (int, float)) or cash_v <= 0:
+                        errors.append(f"live_data.json verified_distributions[{code}][{idx}] 缺少正数 cash_per_unit")
+                    if not isinstance(src, str) or not src.strip():
+                        errors.append(f"live_data.json verified_distributions[{code}][{idx}] 缺少来源 source")
+                    if isinstance(ex_d, str) and isinstance(cash_v, (int, float)) and not isinstance(cash_v, bool):
+                        dedup_key = (ex_d, round(float(cash_v), 6))
+                        if dedup_key in seen_keys:
+                            errors.append(f"live_data.json verified_distributions[{code}] 存在重复事件 {dedup_key}")
+                        seen_keys.add(dedup_key)
     quote_dates = []
     for record in live.get("data", {}).values():
         try:

@@ -1,103 +1,146 @@
 {
     "status": "success",
-    "timestamp": "2026-12-21 16:15:00",
+    "timestamp": "2026-12-22 16:14:58",
     "data": {
         "511880": {
             "name": "银华日利ETF",
-            "price": 101.067,
+            "price": 101.074,
             "previous_close": 101.067,
-            "open": 101.071,
-            "high": 101.072,
-            "low": 101.066,
+            "open": 101.072,
+            "high": 101.074,
+            "low": 101.068,
             "price_source": "tencent_realtime_quote",
-            "price_as_of": "2026-12-21 16:14:54",
-            "yield": null,
-            "impliedYield": null,
-            "yield_method": "no_cash_distribution_in_trailing_12m",
-            "trailing_12m_cash_per_unit": 0,
-            "distribution_count": 0,
-            "distribution_as_of": "",
-            "distribution_months": {}
+            "price_as_of": "2026-12-22 16:14:52",
+            "yield": 1.143,
+            "impliedYield": 1.143,
+            "yield_method": "trailing_12m_cash_distributions",
+            "trailing_12m_cash_per_unit": 1.1553,
+            "distribution_count": 1,
+            "distribution_as_of": "2025-12-30",
+            "distribution_months": {
+                "12": 1.0
+            },
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "verified",
+            "distribution_fetch_error": "",
+            "trailing_12m_distributions": [
+                {
+                    "ex_date": "2025-12-30",
+                    "cash_per_unit": 1.1553,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2025-12-30"
+                }
+            ]
         },
         "511360": {
             "name": "短融ETF海富通",
             "price": 114.295,
-            "previous_close": 114.298,
-            "open": 114.3,
-            "high": 114.301,
-            "low": 114.291,
+            "previous_close": 114.295,
+            "open": 114.299,
+            "high": 114.299,
+            "low": 114.289,
             "price_source": "tencent_realtime_quote",
-            "price_as_of": "2026-12-21 16:14:57",
+            "price_as_of": "2026-12-22 16:14:58",
             "yield": null,
             "impliedYield": null,
             "yield_method": "no_cash_distribution_in_trailing_12m",
             "trailing_12m_cash_per_unit": 0,
             "distribution_count": 0,
             "distribution_as_of": "",
-            "distribution_months": {}
+            "distribution_months": {},
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "confirmed_empty",
+            "distribution_fetch_error": "",
+            "trailing_12m_distributions": []
         },
         "512890": {
             "name": "红利低波ETF华泰柏瑞",
-            "price": 1.226,
-            "previous_close": 1.237,
-            "open": 1.237,
+            "price": 1.237,
+            "previous_close": 1.226,
+            "open": 1.226,
             "high": 1.237,
-            "low": 1.225,
+            "low": 1.22,
             "price_source": "tencent_realtime_quote",
-            "price_as_of": "2026-12-21 16:14:50",
+            "price_as_of": "2026-12-22 16:14:55",
             "yield": null,
             "impliedYield": null,
             "yield_method": "no_cash_distribution_in_trailing_12m",
             "trailing_12m_cash_per_unit": 0,
             "distribution_count": 0,
             "distribution_as_of": "",
-            "distribution_months": {}
+            "distribution_months": {},
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "confirmed_empty",
+            "distribution_fetch_error": "",
+            "trailing_12m_distributions": []
         },
         "510880": {
             "name": "红利ETF华泰柏瑞",
-            "price": 3.424,
-            "previous_close": 3.45,
-            "open": 3.449,
-            "high": 3.458,
-            "low": 3.419,
+            "price": 3.45,
+            "previous_close": 3.424,
+            "open": 3.424,
+            "high": 3.45,
+            "low": 3.412,
             "price_source": "tencent_realtime_quote",
-            "price_as_of": "2026-12-21 16:14:47",
-            "yield": null,
-            "impliedYield": null,
-            "yield_method": "no_cash_distribution_in_trailing_12m",
-            "trailing_12m_cash_per_unit": 0,
-            "distribution_count": 0,
-            "distribution_as_of": "",
-            "distribution_months": {}
+            "price_as_of": "2026-12-22 16:14:47",
+            "yield": 4.1449,
+            "impliedYield": 4.1449,
+            "yield_method": "trailing_12m_cash_distributions",
+            "trailing_12m_cash_per_unit": 0.143,
+            "distribution_count": 1,
+            "distribution_as_of": "2026-01-21",
+            "distribution_months": {
+                "1": 1.0
+            },
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "verified",
+            "distribution_fetch_error": "",
+            "trailing_12m_distributions": [
+                {
+                    "ex_date": "2026-01-21",
+                    "cash_per_unit": 0.143,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-01-20"
+                }
+            ]
         },
         "561960": {
             "name": "央企回报ETF招商",
-            "price": 1.28,
-            "previous_close": 1.287,
-            "open": 1.287,
-            "high": 1.288,
-            "low": 1.28,
+            "price": 1.291,
+            "previous_close": 1.28,
+            "open": 1.284,
+            "high": 1.291,
+            "low": 1.284,
             "price_source": "tencent_realtime_quote",
-            "price_as_of": "2026-12-21 16:14:39",
+            "price_as_of": "2026-12-22 16:14:47",
             "yield": null,
             "impliedYield": null,
             "yield_method": "no_cash_distribution_in_trailing_12m",
             "trailing_12m_cash_per_unit": 0,
             "distribution_count": 0,
             "distribution_as_of": "",
-            "distribution_months": {}
+            "distribution_months": {},
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "verified",
+            "distribution_fetch_error": "",
+            "trailing_12m_distributions": []
         },
         "513530": {
             "name": "港股通红利ETF华泰柏瑞",
-            "price": 1.464,
-            "previous_close": 1.461,
-            "open": 1.462,
-            "high": 1.47,
-            "low": 1.46,
+            "price": 1.486,
+            "previous_close": 1.464,
+            "open": 1.467,
+            "high": 1.488,
+            "low": 1.465,
             "price_source": "tencent_realtime_quote",
-            "price_as_of": "2026-12-21 16:14:40",
-            "yield": 8.1967,
-            "impliedYield": 8.1967,
+            "price_as_of": "2026-12-22 16:14:41",
+            "yield": 8.0754,
+            "impliedYield": 8.0754,
             "yield_method": "trailing_12m_cash_distributions",
             "trailing_12m_cash_per_unit": 0.12,
             "distribution_count": 12,
@@ -115,55 +158,150 @@
                 "10": 0.083333,
                 "11": 0.083333,
                 "12": 0.083333
-            }
+            },
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "verified",
+            "distribution_fetch_error": "",
+            "trailing_12m_distributions": [
+                {
+                    "ex_date": "2026-01-21",
+                    "cash_per_unit": 0.01,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-01-20"
+                },
+                {
+                    "ex_date": "2026-02-26",
+                    "cash_per_unit": 0.01,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-02-25"
+                },
+                {
+                    "ex_date": "2026-03-23",
+                    "cash_per_unit": 0.01,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-03-20"
+                },
+                {
+                    "ex_date": "2026-04-20",
+                    "cash_per_unit": 0.01,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-04-17"
+                },
+                {
+                    "ex_date": "2026-05-18",
+                    "cash_per_unit": 0.01,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-05-15"
+                },
+                {
+                    "ex_date": "2026-06-15",
+                    "cash_per_unit": 0.01,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-06-12"
+                },
+                {
+                    "ex_date": "2026-07-20",
+                    "cash_per_unit": 0.01,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-07-17"
+                },
+                {
+                    "ex_date": "2026-08-17",
+                    "cash_per_unit": 0.01,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-08-14"
+                },
+                {
+                    "ex_date": "2026-09-14",
+                    "cash_per_unit": 0.01,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-09-11"
+                },
+                {
+                    "ex_date": "2026-10-19",
+                    "cash_per_unit": 0.01,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-10-16"
+                },
+                {
+                    "ex_date": "2026-11-16",
+                    "cash_per_unit": 0.01,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-11-13"
+                },
+                {
+                    "ex_date": "2026-12-14",
+                    "cash_per_unit": 0.01,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-12-11"
+                }
+            ]
         },
         "510300": {
             "name": "沪深300ETF华泰柏瑞",
-            "price": 4.065,
-            "previous_close": 4.078,
-            "open": 4.074,
-            "high": 4.09,
-            "low": 4.063,
+            "price": 4.032,
+            "previous_close": 4.065,
+            "open": 4.06,
+            "high": 4.072,
+            "low": 4.027,
             "price_source": "tencent_realtime_quote",
-            "price_as_of": "2026-12-21 16:14:42",
-            "yield": 3.0258,
-            "impliedYield": 3.0258,
+            "price_as_of": "2026-12-22 16:14:49",
+            "yield": 3.0506,
+            "impliedYield": 3.0506,
             "yield_method": "trailing_12m_cash_distributions",
             "trailing_12m_cash_per_unit": 0.123,
             "distribution_count": 1,
             "distribution_as_of": "2026-01-19",
             "distribution_months": {
                 "1": 1.0
-            }
+            },
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "verified",
+            "distribution_fetch_error": "",
+            "trailing_12m_distributions": [
+                {
+                    "ex_date": "2026-01-19",
+                    "cash_per_unit": 0.123,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-01-16"
+                }
+            ]
         },
         "563360": {
             "name": "A500ETF华泰柏瑞",
-            "price": 1.092,
-            "previous_close": 1.09,
-            "open": 1.092,
-            "high": 1.097,
-            "low": 1.089,
+            "price": 1.079,
+            "previous_close": 1.092,
+            "open": 1.091,
+            "high": 1.095,
+            "low": 1.079,
             "price_source": "tencent_realtime_quote",
-            "price_as_of": "2026-12-21 16:15:00",
+            "price_as_of": "2026-12-22 16:14:41",
             "yield": null,
             "impliedYield": null,
             "yield_method": "no_cash_distribution_in_trailing_12m",
             "trailing_12m_cash_per_unit": 0,
             "distribution_count": 0,
             "distribution_as_of": "",
-            "distribution_months": {}
+            "distribution_months": {},
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "confirmed_empty",
+            "distribution_fetch_error": "",
+            "trailing_12m_distributions": []
         },
         "510500": {
             "name": "中证500ETF南方",
-            "price": 6.608,
-            "previous_close": 6.517,
-            "open": 6.525,
-            "high": 6.655,
-            "low": 6.52,
+            "price": 6.524,
+            "previous_close": 6.608,
+            "open": 6.612,
+            "high": 6.642,
+            "low": 6.514,
             "price_source": "tencent_realtime_quote",
-            "price_as_of": "2026-12-21 16:14:57",
-            "yield": 3.1931,
-            "impliedYield": 3.1931,
+            "price_as_of": "2026-12-22 16:14:43",
+            "yield": 3.2342,
+            "impliedYield": 3.2342,
             "yield_method": "trailing_12m_cash_distributions",
             "trailing_12m_cash_per_unit": 0.211,
             "distribution_count": 2,
@@ -171,121 +309,205 @@
             "distribution_months": {
                 "1": 0.293839,
                 "7": 0.706161
-            }
+            },
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "verified",
+            "distribution_fetch_error": "",
+            "trailing_12m_distributions": [
+                {
+                    "ex_date": "2026-01-16",
+                    "cash_per_unit": 0.062,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-01-15"
+                },
+                {
+                    "ex_date": "2026-07-15",
+                    "cash_per_unit": 0.149,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-07-14"
+                }
+            ]
         },
         "588000": {
             "name": "科创50ETF华夏",
-            "price": 1.408,
-            "previous_close": 1.416,
-            "open": 1.418,
-            "high": 1.427,
-            "low": 1.406,
+            "price": 1.353,
+            "previous_close": 1.408,
+            "open": 1.403,
+            "high": 1.411,
+            "low": 1.351,
             "price_source": "tencent_realtime_quote",
-            "price_as_of": "2026-12-21 16:14:50",
+            "price_as_of": "2026-12-22 16:14:54",
             "yield": null,
             "impliedYield": null,
             "yield_method": "no_cash_distribution_in_trailing_12m",
             "trailing_12m_cash_per_unit": 0,
             "distribution_count": 0,
             "distribution_as_of": "",
-            "distribution_months": {}
+            "distribution_months": {},
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "confirmed_empty",
+            "distribution_fetch_error": "",
+            "trailing_12m_distributions": []
         },
         "513500": {
             "name": "标普500ETF博时",
-            "price": 2.553,
-            "previous_close": 2.52,
-            "open": 2.541,
-            "high": 2.554,
-            "low": 2.541,
+            "price": 2.572,
+            "previous_close": 2.553,
+            "open": 2.566,
+            "high": 2.577,
+            "low": 2.556,
             "price_source": "tencent_realtime_quote",
-            "price_as_of": "2026-12-21 16:14:34",
+            "price_as_of": "2026-12-22 16:14:38",
             "yield": null,
             "impliedYield": null,
             "yield_method": "no_cash_distribution_in_trailing_12m",
             "trailing_12m_cash_per_unit": 0,
             "distribution_count": 0,
             "distribution_as_of": "",
-            "distribution_months": {}
+            "distribution_months": {},
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "confirmed_empty",
+            "distribution_fetch_error": "",
+            "trailing_12m_distributions": []
         },
         "513100": {
             "name": "纳指ETF国泰",
-            "price": 2.216,
-            "previous_close": 2.145,
-            "open": 2.194,
+            "price": 2.21,
+            "previous_close": 2.216,
+            "open": 2.208,
             "high": 2.218,
-            "low": 2.181,
+            "low": 2.19,
             "price_source": "tencent_realtime_quote",
-            "price_as_of": "2026-12-21 16:14:56",
+            "price_as_of": "2026-12-22 16:14:42",
             "yield": null,
             "impliedYield": null,
             "yield_method": "no_cash_distribution_in_trailing_12m",
             "trailing_12m_cash_per_unit": 0,
             "distribution_count": 0,
             "distribution_as_of": "",
-            "distribution_months": {}
+            "distribution_months": {},
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "confirmed_empty",
+            "distribution_fetch_error": "",
+            "trailing_12m_distributions": []
         },
         "518880": {
             "name": "黄金ETF华安",
-            "price": 7.493,
-            "previous_close": 7.523,
-            "open": 7.53,
-            "high": 7.542,
-            "low": 7.476,
+            "price": 7.38,
+            "previous_close": 7.493,
+            "open": 7.407,
+            "high": 7.446,
+            "low": 7.373,
             "price_source": "tencent_realtime_quote",
-            "price_as_of": "2026-12-21 16:14:33",
+            "price_as_of": "2026-12-22 16:14:36",
             "yield": null,
             "impliedYield": null,
             "yield_method": "no_cash_distribution_in_trailing_12m",
             "trailing_12m_cash_per_unit": 0,
             "distribution_count": 0,
             "distribution_as_of": "",
-            "distribution_months": {}
+            "distribution_months": {},
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "confirmed_empty",
+            "distribution_fetch_error": "",
+            "trailing_12m_distributions": []
         },
         "511520": {
             "name": "政金债ETF富国",
-            "price": 119.675,
-            "previous_close": 119.604,
-            "open": 119.601,
-            "high": 119.736,
-            "low": 119.563,
+            "price": 119.81,
+            "previous_close": 119.675,
+            "open": 119.88,
+            "high": 119.88,
+            "low": 119.535,
             "price_source": "tencent_realtime_quote",
-            "price_as_of": "2026-12-21 16:14:36",
+            "price_as_of": "2026-12-22 16:14:43",
             "yield": null,
             "impliedYield": null,
             "yield_method": "no_cash_distribution_in_trailing_12m",
             "trailing_12m_cash_per_unit": 0,
             "distribution_count": 0,
             "distribution_as_of": "",
-            "distribution_months": {}
+            "distribution_months": {},
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "confirmed_empty",
+            "distribution_fetch_error": "",
+            "trailing_12m_distributions": []
         },
         "511010": {
-            "name": "国债ETF国泰",
-            "price": 141.922,
-            "previous_close": 142.013,
-            "open": 141.989,
-            "high": 142.013,
-            "low": 141.922,
+            "name": "XD国债ETF国泰",
+            "price": 140.799,
+            "previous_close": 140.814,
+            "open": 140.807,
+            "high": 140.877,
+            "low": 140.754,
             "price_source": "tencent_realtime_quote",
-            "price_as_of": "2026-12-21 16:14:35",
-            "yield": null,
-            "impliedYield": null,
-            "yield_method": "no_cash_distribution_in_trailing_12m",
-            "trailing_12m_cash_per_unit": 0,
-            "distribution_count": 0,
-            "distribution_as_of": "",
-            "distribution_months": {}
+            "price_as_of": "2026-12-22 16:14:39",
+            "yield": 2.6768,
+            "impliedYield": 2.6768,
+            "yield_method": "trailing_12m_cash_distributions",
+            "trailing_12m_cash_per_unit": 3.7689,
+            "distribution_count": 5,
+            "distribution_as_of": "2026-12-22",
+            "distribution_months": {
+                "3": 0.151636,
+                "6": 0.216084,
+                "9": 0.16461,
+                "12": 0.46767
+            },
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "verified",
+            "distribution_fetch_error": "",
+            "trailing_12m_distributions": [
+                {
+                    "ex_date": "2025-12-26",
+                    "cash_per_unit": 0.6542,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2025-12-25"
+                },
+                {
+                    "ex_date": "2026-03-25",
+                    "cash_per_unit": 0.5715,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-03-24"
+                },
+                {
+                    "ex_date": "2026-06-25",
+                    "cash_per_unit": 0.8144,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-06-24"
+                },
+                {
+                    "ex_date": "2026-09-18",
+                    "cash_per_unit": 0.6204,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-09-17"
+                },
+                {
+                    "ex_date": "2026-12-22",
+                    "cash_per_unit": 1.1084,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-12-21"
+                }
+            ]
         },
         "508099": {
             "name": "建信中关村REIT",
-            "price": 1.093,
-            "previous_close": 1.109,
-            "open": 1.1,
-            "high": 1.105,
-            "low": 1.088,
+            "price": 1.077,
+            "previous_close": 1.093,
+            "open": 1.097,
+            "high": 1.097,
+            "low": 1.073,
             "price_source": "tencent_realtime_quote",
-            "price_as_of": "2026-12-21 16:14:02",
-            "yield": 4.6844,
-            "impliedYield": 4.6844,
+            "price_as_of": "2026-12-22 16:14:11",
+            "yield": 4.7539,
+            "impliedYield": 4.7539,
             "yield_method": "trailing_12m_cash_distributions",
             "trailing_12m_cash_per_unit": 0.0512,
             "distribution_count": 3,
@@ -294,71 +516,682 @@
                 "4": 0.470703,
                 "7": 0.261719,
                 "11": 0.267578
-            }
+            },
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "verified",
+            "distribution_fetch_error": "",
+            "trailing_12m_distributions": [
+                {
+                    "ex_date": "2026-04-08",
+                    "cash_per_unit": 0.0241,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-04-08"
+                },
+                {
+                    "ex_date": "2026-07-14",
+                    "cash_per_unit": 0.0134,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-07-14"
+                },
+                {
+                    "ex_date": "2026-11-17",
+                    "cash_per_unit": 0.0137,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-11-17"
+                }
+            ]
         },
         "512100": {
             "name": "中证1000ETF南方",
-            "price": 2.551,
-            "previous_close": 2.5,
-            "open": 2.506,
-            "high": 2.574,
-            "low": 2.503,
+            "price": 2.499,
+            "previous_close": 2.551,
+            "open": 2.551,
+            "high": 2.561,
+            "low": 2.495,
             "price_source": "tencent_realtime_quote",
-            "price_as_of": "2026-12-21 16:14:53",
-            "yield": null,
-            "impliedYield": null,
-            "yield_method": "no_cash_distribution_in_trailing_12m",
-            "trailing_12m_cash_per_unit": 0,
-            "distribution_count": 0,
-            "distribution_as_of": "",
-            "distribution_months": {}
+            "price_as_of": "2026-12-22 16:14:58",
+            "yield": 1.6407,
+            "impliedYield": 1.6407,
+            "yield_method": "trailing_12m_cash_distributions",
+            "trailing_12m_cash_per_unit": 0.041,
+            "distribution_count": 1,
+            "distribution_as_of": "2026-01-19",
+            "distribution_months": {
+                "1": 1.0
+            },
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "verified",
+            "distribution_fetch_error": "",
+            "trailing_12m_distributions": [
+                {
+                    "ex_date": "2026-01-19",
+                    "cash_per_unit": 0.041,
+                    "source": "eastmoney_fhsp",
+                    "registration_date": "2026-01-16"
+                }
+            ]
         },
         "513180": {
             "name": "恒生科技ETF华夏",
-            "price": 0.455,
-            "previous_close": 0.442,
-            "open": 0.446,
-            "high": 0.457,
+            "price": 0.445,
+            "previous_close": 0.455,
+            "open": 0.452,
+            "high": 0.455,
             "low": 0.445,
             "price_source": "tencent_realtime_quote",
-            "price_as_of": "2026-12-21 16:14:59",
+            "price_as_of": "2026-12-22 16:14:40",
             "yield": null,
             "impliedYield": null,
             "yield_method": "no_cash_distribution_in_trailing_12m",
             "trailing_12m_cash_per_unit": 0,
             "distribution_count": 0,
             "distribution_as_of": "",
-            "distribution_months": {}
+            "distribution_months": {},
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "confirmed_empty",
+            "distribution_fetch_error": "",
+            "trailing_12m_distributions": []
         }
+    },
+    "verified_distributions": {
+        "511880": [
+            {
+                "ex_date": "2014-01-16",
+                "cash_per_unit": 3.208,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2014-01-16"
+            },
+            {
+                "ex_date": "2014-12-30",
+                "cash_per_unit": 4.228,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2014-12-30"
+            },
+            {
+                "ex_date": "2015-12-30",
+                "cash_per_unit": 3.327,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2015-12-30"
+            },
+            {
+                "ex_date": "2016-12-29",
+                "cash_per_unit": 2.54,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2016-12-29"
+            },
+            {
+                "ex_date": "2017-12-28",
+                "cash_per_unit": 3.578,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2017-12-28"
+            },
+            {
+                "ex_date": "2018-12-27",
+                "cash_per_unit": 3.503,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2018-12-27"
+            },
+            {
+                "ex_date": "2019-12-30",
+                "cash_per_unit": 2.519,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2019-12-30"
+            },
+            {
+                "ex_date": "2020-12-30",
+                "cash_per_unit": 2.015,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2020-12-30"
+            },
+            {
+                "ex_date": "2021-12-30",
+                "cash_per_unit": 2.142,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2021-12-30"
+            },
+            {
+                "ex_date": "2022-12-29",
+                "cash_per_unit": 1.717,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2022-12-29"
+            },
+            {
+                "ex_date": "2023-12-28",
+                "cash_per_unit": 1.783,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2023-12-28"
+            },
+            {
+                "ex_date": "2024-12-30",
+                "cash_per_unit": 1.5521,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2024-12-30"
+            },
+            {
+                "ex_date": "2025-12-30",
+                "cash_per_unit": 1.1553,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2025-12-30"
+            }
+        ],
+        "511360": [],
+        "512890": [],
+        "510880": [
+            {
+                "ex_date": "2009-03-24",
+                "cash_per_unit": 0.024,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2009-03-23"
+            },
+            {
+                "ex_date": "2009-10-22",
+                "cash_per_unit": 0.023,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2009-10-21"
+            },
+            {
+                "ex_date": "2010-07-15",
+                "cash_per_unit": 0.02,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2010-07-14"
+            },
+            {
+                "ex_date": "2010-10-22",
+                "cash_per_unit": 0.021,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2010-10-21"
+            },
+            {
+                "ex_date": "2011-10-24",
+                "cash_per_unit": 0.035,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2011-10-21"
+            },
+            {
+                "ex_date": "2012-12-18",
+                "cash_per_unit": 0.041,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2012-12-17"
+            },
+            {
+                "ex_date": "2014-01-21",
+                "cash_per_unit": 0.059,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2014-01-20"
+            },
+            {
+                "ex_date": "2015-01-20",
+                "cash_per_unit": 0.08,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2015-01-19"
+            },
+            {
+                "ex_date": "2016-01-20",
+                "cash_per_unit": 0.05,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2016-01-19"
+            },
+            {
+                "ex_date": "2017-01-23",
+                "cash_per_unit": 0.091,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2017-01-20"
+            },
+            {
+                "ex_date": "2018-01-23",
+                "cash_per_unit": 0.109,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2018-01-22"
+            },
+            {
+                "ex_date": "2019-01-16",
+                "cash_per_unit": 0.098,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2019-01-15"
+            },
+            {
+                "ex_date": "2020-01-17",
+                "cash_per_unit": 0.144,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2020-01-16"
+            },
+            {
+                "ex_date": "2021-01-18",
+                "cash_per_unit": 0.141,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2021-01-15"
+            },
+            {
+                "ex_date": "2022-01-17",
+                "cash_per_unit": 0.086,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2022-01-14"
+            },
+            {
+                "ex_date": "2023-01-16",
+                "cash_per_unit": 0.138,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2023-01-13"
+            },
+            {
+                "ex_date": "2024-01-23",
+                "cash_per_unit": 0.131,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2024-01-22"
+            },
+            {
+                "ex_date": "2025-01-21",
+                "cash_per_unit": 0.142,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2025-01-20"
+            },
+            {
+                "ex_date": "2026-01-21",
+                "cash_per_unit": 0.143,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-01-20"
+            }
+        ],
+        "561960": [
+            {
+                "ex_date": "2024-12-02",
+                "cash_per_unit": 0.012,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2024-11-29"
+            },
+            {
+                "ex_date": "2025-03-19",
+                "cash_per_unit": 0.012,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2025-03-18"
+            }
+        ],
+        "513530": [
+            {
+                "ex_date": "2025-06-16",
+                "cash_per_unit": 0.02,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2025-06-13"
+            },
+            {
+                "ex_date": "2025-07-14",
+                "cash_per_unit": 0.02,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2025-07-11"
+            },
+            {
+                "ex_date": "2025-08-18",
+                "cash_per_unit": 0.01,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2025-08-15"
+            },
+            {
+                "ex_date": "2025-09-15",
+                "cash_per_unit": 0.01,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2025-09-12"
+            },
+            {
+                "ex_date": "2025-10-20",
+                "cash_per_unit": 0.01,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2025-10-17"
+            },
+            {
+                "ex_date": "2025-11-17",
+                "cash_per_unit": 0.01,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2025-11-14"
+            },
+            {
+                "ex_date": "2025-12-15",
+                "cash_per_unit": 0.01,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2025-12-12"
+            },
+            {
+                "ex_date": "2026-01-21",
+                "cash_per_unit": 0.01,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-01-20"
+            },
+            {
+                "ex_date": "2026-02-26",
+                "cash_per_unit": 0.01,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-02-25"
+            },
+            {
+                "ex_date": "2026-03-23",
+                "cash_per_unit": 0.01,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-03-20"
+            },
+            {
+                "ex_date": "2026-04-20",
+                "cash_per_unit": 0.01,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-04-17"
+            },
+            {
+                "ex_date": "2026-05-18",
+                "cash_per_unit": 0.01,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-05-15"
+            },
+            {
+                "ex_date": "2026-06-15",
+                "cash_per_unit": 0.01,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-06-12"
+            },
+            {
+                "ex_date": "2026-07-20",
+                "cash_per_unit": 0.01,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-07-17"
+            },
+            {
+                "ex_date": "2026-08-17",
+                "cash_per_unit": 0.01,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-08-14"
+            },
+            {
+                "ex_date": "2026-09-14",
+                "cash_per_unit": 0.01,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-09-11"
+            },
+            {
+                "ex_date": "2026-10-19",
+                "cash_per_unit": 0.01,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-10-16"
+            },
+            {
+                "ex_date": "2026-11-16",
+                "cash_per_unit": 0.01,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-11-13"
+            },
+            {
+                "ex_date": "2026-12-14",
+                "cash_per_unit": 0.01,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-12-11"
+            }
+        ],
+        "510300": [
+            {
+                "ex_date": "2012-12-18",
+                "cash_per_unit": 0.033,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2012-12-17"
+            },
+            {
+                "ex_date": "2014-01-21",
+                "cash_per_unit": 0.048,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2014-01-20"
+            },
+            {
+                "ex_date": "2015-01-20",
+                "cash_per_unit": 0.035,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2015-01-19"
+            },
+            {
+                "ex_date": "2016-01-20",
+                "cash_per_unit": 0.051,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2016-01-19"
+            },
+            {
+                "ex_date": "2017-01-23",
+                "cash_per_unit": 0.055,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2017-01-20"
+            },
+            {
+                "ex_date": "2018-01-23",
+                "cash_per_unit": 0.046,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2018-01-22"
+            },
+            {
+                "ex_date": "2019-01-16",
+                "cash_per_unit": 0.059,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2019-01-15"
+            },
+            {
+                "ex_date": "2019-12-11",
+                "cash_per_unit": 0.062,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2019-12-10"
+            },
+            {
+                "ex_date": "2021-01-18",
+                "cash_per_unit": 0.072,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2021-01-15"
+            },
+            {
+                "ex_date": "2022-01-19",
+                "cash_per_unit": 0.075,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2022-01-18"
+            },
+            {
+                "ex_date": "2023-01-16",
+                "cash_per_unit": 0.064,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2023-01-13"
+            },
+            {
+                "ex_date": "2024-01-18",
+                "cash_per_unit": 0.069,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2024-01-17"
+            },
+            {
+                "ex_date": "2025-06-18",
+                "cash_per_unit": 0.088,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2025-06-17"
+            },
+            {
+                "ex_date": "2026-01-19",
+                "cash_per_unit": 0.123,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-01-16"
+            }
+        ],
+        "563360": [],
+        "510500": [
+            {
+                "ex_date": "2024-05-17",
+                "cash_per_unit": 0.087,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2024-05-16"
+            },
+            {
+                "ex_date": "2025-01-16",
+                "cash_per_unit": 0.091,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2025-01-15"
+            },
+            {
+                "ex_date": "2026-01-16",
+                "cash_per_unit": 0.062,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-01-15"
+            },
+            {
+                "ex_date": "2026-07-15",
+                "cash_per_unit": 0.149,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-07-14"
+            }
+        ],
+        "588000": [],
+        "513500": [],
+        "513100": [],
+        "518880": [],
+        "511520": [],
+        "511010": [
+            {
+                "ex_date": "2013-06-03",
+                "cash_per_unit": 0.28,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2013-05-31"
+            },
+            {
+                "ex_date": "2015-10-09",
+                "cash_per_unit": 1.0,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2015-10-08"
+            },
+            {
+                "ex_date": "2025-09-23",
+                "cash_per_unit": 1.45,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2025-09-22"
+            },
+            {
+                "ex_date": "2025-12-26",
+                "cash_per_unit": 0.6542,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2025-12-25"
+            },
+            {
+                "ex_date": "2026-03-25",
+                "cash_per_unit": 0.5715,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-03-24"
+            },
+            {
+                "ex_date": "2026-06-25",
+                "cash_per_unit": 0.8144,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-06-24"
+            },
+            {
+                "ex_date": "2026-09-18",
+                "cash_per_unit": 0.6204,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-09-17"
+            },
+            {
+                "ex_date": "2026-12-22",
+                "cash_per_unit": 1.1084,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-12-21"
+            }
+        ],
+        "508099": [
+            {
+                "ex_date": "2022-05-20",
+                "cash_per_unit": 0.049,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2022-05-20"
+            },
+            {
+                "ex_date": "2023-05-15",
+                "cash_per_unit": 0.095,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2023-05-15"
+            },
+            {
+                "ex_date": "2023-08-11",
+                "cash_per_unit": 0.049,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2023-08-11"
+            },
+            {
+                "ex_date": "2024-05-10",
+                "cash_per_unit": 0.041,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2024-05-10"
+            },
+            {
+                "ex_date": "2024-09-30",
+                "cash_per_unit": 0.026,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2024-09-30"
+            },
+            {
+                "ex_date": "2025-04-02",
+                "cash_per_unit": 0.02,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2025-04-02"
+            },
+            {
+                "ex_date": "2025-09-03",
+                "cash_per_unit": 0.0178,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2025-09-03"
+            },
+            {
+                "ex_date": "2026-04-08",
+                "cash_per_unit": 0.0241,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-04-08"
+            },
+            {
+                "ex_date": "2026-07-14",
+                "cash_per_unit": 0.0134,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-07-14"
+            },
+            {
+                "ex_date": "2026-11-17",
+                "cash_per_unit": 0.0137,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-11-17"
+            }
+        ],
+        "512100": [
+            {
+                "ex_date": "2025-01-15",
+                "cash_per_unit": 0.037,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2025-01-14"
+            },
+            {
+                "ex_date": "2026-01-19",
+                "cash_per_unit": 0.041,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2026-01-16"
+            }
+        ],
+        "513180": []
     },
     "methodology": {
         "price": "exchange quote snapshot",
-        "yield": "cash distributions with ex-dates in the trailing 365 days divided by latest price",
-        "fallback": "null yield means no verified trailing cash distribution; the UI may show a clearly labelled planning assumption"
+        "yield": "verified historical cash distributions with ex-dates in the trailing 365 days divided by latest price; historical distributions do not guarantee future payouts",
+        "fallback": "null yield means no verified trailing cash distribution; the UI may show a clearly labelled planning assumption",
+        "distribution_persistence": "verified per-security dividend events (ex_date, cash_per_unit, source) are persisted; fetch failures or unconfirmed empty responses never overwrite historical events, retain verified events within the 365-day window with incomplete coverage flagged, deduplicate on recovery, and expire events individually after 365 days"
     },
     "data_quality": {
-        "generated_at": "2026-12-21 21:18:06",
+        "generated_at": "2026-12-22 21:22:19",
         "assets_checked": 18,
-        "unverified_stable_cashflow_count": 3,
-        "fetch_error_count": 4,
+        "unverified_stable_cashflow_count": 4,
+        "fetch_error_count": 0,
+        "incomplete_coverage_count": 0,
         "alerts": [
-            {
-                "code": "511880",
-                "name": "银华日利货币 ETF",
-                "income_type": "cash_interest",
-                "declared_yield": 1.8,
-                "severity": "error",
-                "reason": "dividend_source_fetch_failed",
-                "detail": "<urlopen error _ssl.c:1001: The handshake operation timed out>"
-            },
             {
                 "code": "511360",
                 "name": "短融 ETF",
                 "income_type": "cash_interest",
                 "declared_yield": 2.7,
-                "severity": "error",
-                "reason": "dividend_source_fetch_failed",
-                "detail": "<urlopen error _ssl.c:1001: The handshake operation timed out>"
+                "severity": "warning",
+                "reason": "no_verified_cash_distribution_in_trailing_12m",
+                "detail": "该资产近12个月在分红数据源中无真实现金分配记录，界面使用的收益率是规划假设，不是可核验的实际分红，亦不构成未来分红承诺。"
             },
             {
                 "code": "512890",
@@ -367,16 +1200,7 @@
                 "declared_yield": 4.5,
                 "severity": "warning",
                 "reason": "no_verified_cash_distribution_in_trailing_12m",
-                "detail": "该资产近12个月在分红数据源中无真实现金分配记录，界面使用的收益率是规划假设，不是可核验的实际分红。"
-            },
-            {
-                "code": "510880",
-                "name": "华泰柏瑞红利 ETF",
-                "income_type": "dividend",
-                "declared_yield": 4.0,
-                "severity": "error",
-                "reason": "dividend_source_fetch_failed",
-                "detail": "<urlopen error _ssl.c:1001: The handshake operation timed out>"
+                "detail": "该资产近12个月在分红数据源中无真实现金分配记录，界面使用的收益率是规划假设，不是可核验的实际分红，亦不构成未来分红承诺。"
             },
             {
                 "code": "561960",
@@ -385,7 +1209,7 @@
                 "declared_yield": 4.2,
                 "severity": "warning",
                 "reason": "no_verified_cash_distribution_in_trailing_12m",
-                "detail": "该资产近12个月在分红数据源中无真实现金分配记录，界面使用的收益率是规划假设，不是可核验的实际分红。"
+                "detail": "该资产近12个月在分红数据源中无真实现金分配记录，界面使用的收益率是规划假设，不是可核验的实际分红，亦不构成未来分红承诺。"
             },
             {
                 "code": "511520",
@@ -394,16 +1218,7 @@
                 "declared_yield": 2.6,
                 "severity": "warning",
                 "reason": "no_verified_cash_distribution_in_trailing_12m",
-                "detail": "该资产近12个月在分红数据源中无真实现金分配记录，界面使用的收益率是规划假设，不是可核验的实际分红。"
-            },
-            {
-                "code": "511010",
-                "name": "国债 ETF",
-                "income_type": "cash_interest",
-                "declared_yield": 2.3,
-                "severity": "error",
-                "reason": "dividend_source_fetch_failed",
-                "detail": "<urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING] EOF occurred in violation of protocol (_ssl.c:1018)>"
+                "detail": "该资产近12个月在分红数据源中无真实现金分配记录，界面使用的收益率是规划假设，不是可核验的实际分红，亦不构成未来分红承诺。"
             }
         ]
     },
