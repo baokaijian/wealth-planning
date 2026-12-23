@@ -159,10 +159,10 @@
                 "11": 0.083333,
                 "12": 0.083333
             },
-            "distribution_coverage": "complete",
-            "distribution_coverage_incomplete": false,
-            "distribution_fetch_status": "verified",
-            "distribution_fetch_error": "",
+            "distribution_coverage": "incomplete",
+            "distribution_coverage_incomplete": true,
+            "distribution_fetch_status": "unconfirmed_empty",
+            "distribution_fetch_error": "dividend source reported empty history contradicting previously verified distributions",
             "trailing_12m_distributions": [
                 {
                     "ex_date": "2026-01-21",
@@ -367,10 +367,10 @@
             "distribution_count": 0,
             "distribution_as_of": "",
             "distribution_months": {},
-            "distribution_coverage": "incomplete",
-            "distribution_coverage_incomplete": true,
-            "distribution_fetch_status": "fetch_failed",
-            "distribution_fetch_error": "<urlopen error _ssl.c:1001: The handshake operation timed out>",
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "confirmed_empty",
+            "distribution_fetch_error": "",
             "trailing_12m_distributions": []
         },
         "513100": {
@@ -460,10 +460,10 @@
                 "9": 0.16461,
                 "12": 0.46767
             },
-            "distribution_coverage": "incomplete",
-            "distribution_coverage_incomplete": true,
-            "distribution_fetch_status": "unconfirmed_empty",
-            "distribution_fetch_error": "dividend source reported empty history contradicting previously verified distributions",
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "verified",
+            "distribution_fetch_error": "",
             "trailing_12m_distributions": [
                 {
                     "ex_date": "2025-12-26",
@@ -1178,11 +1178,11 @@
         "distribution_persistence": "verified per-security dividend events (ex_date, cash_per_unit, source) are persisted; fetch failures or unconfirmed empty responses never overwrite historical events, retain verified events within the 365-day window with incomplete coverage flagged, deduplicate on recovery, and expire events individually after 365 days"
     },
     "data_quality": {
-        "generated_at": "2026-12-23 16:47:52",
+        "generated_at": "2026-12-23 19:14:26",
         "assets_checked": 18,
         "unverified_stable_cashflow_count": 4,
-        "fetch_error_count": 2,
-        "incomplete_coverage_count": 2,
+        "fetch_error_count": 1,
+        "incomplete_coverage_count": 1,
         "alerts": [
             {
                 "code": "511360",
@@ -1212,14 +1212,14 @@
                 "detail": "该资产近12个月在分红数据源中无真实现金分配记录，界面使用的收益率是规划假设，不是可核验的实际分红，亦不构成未来分红承诺。"
             },
             {
-                "code": "513500",
-                "name": "标普500 ETF",
-                "income_type": "capital_growth",
-                "declared_yield": 1.2,
+                "code": "513530",
+                "name": "恒生港股通高股息低波 ETF",
+                "income_type": "dividend",
+                "declared_yield": 4.8,
                 "severity": "error",
-                "reason": "dividend_source_fetch_failed",
+                "reason": "dividend_source_unconfirmed_empty",
                 "coverage": "incomplete",
-                "detail": "<urlopen error _ssl.c:1001: The handshake operation timed out>；覆盖不完整，365天窗口内无已核实历史分红明细（历史分红不代表未来承诺）。"
+                "detail": "dividend source reported empty history contradicting previously verified distributions；覆盖不完整，已保留365天窗口内 12 条已核实历史分红明细并按最新价格重算（历史分红不代表未来承诺）。"
             },
             {
                 "code": "511520",
@@ -1229,16 +1229,6 @@
                 "severity": "warning",
                 "reason": "no_verified_cash_distribution_in_trailing_12m",
                 "detail": "该资产近12个月在分红数据源中无真实现金分配记录，界面使用的收益率是规划假设，不是可核验的实际分红，亦不构成未来分红承诺。"
-            },
-            {
-                "code": "511010",
-                "name": "国债 ETF",
-                "income_type": "cash_interest",
-                "declared_yield": 2.3,
-                "severity": "error",
-                "reason": "dividend_source_unconfirmed_empty",
-                "coverage": "incomplete",
-                "detail": "dividend source reported empty history contradicting previously verified distributions；覆盖不完整，已保留365天窗口内 5 条已核实历史分红明细并按最新价格重算（历史分红不代表未来承诺）。"
             }
         ]
     },
