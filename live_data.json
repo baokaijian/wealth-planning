@@ -347,7 +347,7 @@
             "distribution_months": {},
             "distribution_coverage": "complete",
             "distribution_coverage_incomplete": false,
-            "distribution_fetch_status": "confirmed_empty",
+            "distribution_fetch_status": "verified",
             "distribution_fetch_error": "",
             "trailing_12m_distributions": []
         },
@@ -1170,7 +1170,20 @@
         "511360": [],
         "512890": [],
         "563360": [],
-        "588000": [],
+        "588000": [
+            {
+                "ex_date": "2019-04-03",
+                "cash_per_unit": 0.05,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2019-04-03"
+            },
+            {
+                "ex_date": "2020-06-19",
+                "cash_per_unit": 0.05,
+                "source": "eastmoney_fhsp",
+                "registration_date": "2020-06-19"
+            }
+        ],
         "513500": [],
         "513100": [],
         "518880": [],
@@ -1184,7 +1197,7 @@
         "distribution_persistence": "verified per-security dividend events (ex_date, cash_per_unit, source) are persisted; fetch failures or unconfirmed empty responses never overwrite historical events, retain verified events within the 365-day window with incomplete coverage flagged, deduplicate on recovery, and expire events individually after 365 days"
     },
     "data_quality": {
-        "generated_at": "2026-12-25 16:44:15",
+        "generated_at": "2026-12-25 18:56:00",
         "assets_checked": 18,
         "unverified_stable_cashflow_count": 4,
         "fetch_error_count": 0,
