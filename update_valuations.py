@@ -91,7 +91,7 @@ def parse(code, raw):
             symbol, name = US[code]
             provider = "股叉叉"
             match("指数整体口径 mcw", text)
-            day, = match("· " + symbol + r" 估值分位（[^）]+） · " + DAY, text)
+            day, = match("· " + symbol + r" (?:估值方式：.*?· )?估值分位（[^）]+） · " + DAY, text)
             pe, pb = match(name + "（" + symbol + "）当前 PE-TTM 为 " + NUMBER
                            + r"，处于所选历史区间 [\d.]+% 分位；PB 为 " + NUMBER + "，", text)
             dy, = match("股息率 " + NUMBER + "% 分位", text)
