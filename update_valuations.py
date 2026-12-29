@@ -25,11 +25,15 @@ CN = {
     "H30269": ("H30269.CSI", "红利低波"),
 }
 HK = {"HKTECH": ("hstech", "恒生科技指数"), "HSHYLV": ("hshylv", "恒生港股通高股息低波动指数")}
-US = {"SPX": ("INX", "标普500"), "NDX": ("NDX", "纳斯达克100指数")}
+US = {"SPX": ("SPY", "State Street SPDR S&P 500 ETF (SPY)"),
+      "NDX": ("QQQ", "Invesco QQQ Trust (QQQ)")}
+# 股叉叉已拦截自动化访问（403）；改用 Portfolio Visualizer 的 SPY/QQQ 基金基本面
+# （Morningstar 口径，TTM PE/PB/股息率，页面标注数据日期，robots 未禁止该路径）。
+PV_URL = "https://www.portfoliovisualizer.com/fund-performance?s=y&symbol=SPY&symbols=QQQ"
 URLS = {
     **{code: LEGU + "index-basic?indexCode=" + symbol for code, (symbol, _) in CN.items()},
     **{code: HK_URL for code in HK},
-    **{code: "https://guchacha.com/index-valuation/" + symbol for code, (symbol, _) in US.items()},
+    **{code: PV_URL for code in US},
     "932039": CSI_URL,
 }
 METRICS = ("pe", "pb", "dividend_yield")
@@ -89,13 +93,17 @@ def parse(code, raw):
                            visible_text(card))
         else:
             symbol, name = US[code]
-            provider = "股叉叉"
-            match("指数整体口径 mcw", text)
-            day, = match("· " + symbol + r" (?:估值方式：.*?· )?估值分位（[^）]+） · " + DAY, text)
-            pe, pb = match(name + "（" + symbol + "）当前 PE-TTM 为 " + NUMBER
-                           + r"，处于所选历史区间 [\d.]+% 分位；PB 为 " + NUMBER + "，", text)
-            dy, = match("股息率 " + NUMBER + "% 分位", text)
-            values = day, pe, pb, dy
+            provider, method = "Portfolio Visualizer (Morningstar)", "etf_fundamentals_ttm"
+            # 两列固定顺序 SPY、QQQ；先校验表头顺序再按列取值，避免列序变化时串数。
+            match(r"Name State Street SPDR S&P 500 ETF \(SPY\) Invesco QQQ Trust \(QQQ\)", text)
+            month, day_of_month, year = match(
+                r"Fund fundamentals data as of (\d{2})/(\d{2})/(\d{4})", text)
+            column = 0 if code == "SPX" else 1
+            pairs = [match(label + " " + NUMBER + "%? " + NUMBER, text)
+                     for label in (r"Price/Earnings \(TTM\)", r"Price/Book \(TTM\)",
+                                   r"Yield \(TTM\)")]
+            values = (date(int(year), int(month), int(day_of_month)).isoformat(),
+                      *(pair[column] for pair in pairs))
     return {
         "date": values[0], "index_code": code,
         **dict(zip(METRICS, map(float, values[1:]))),
