@@ -94,14 +94,28 @@ def parse(code, raw):
         else:
             symbol, name = US[code]
             provider, method = "Portfolio Visualizer (Morningstar)", "etf_fundamentals_ttm"
-            # 两列固定顺序 SPY、QQQ；先校验表头顺序再按列取值，避免列序变化时串数。
-            match(r"Name State Street SPDR S&P 500 ETF \(SPY\) Invesco QQQ Trust \(QQQ\)", text)
+            # 只在 Fund Information 表内、按固定行序连续匹配，避免误取页面其他位置的同名标签；
+            # 两列固定顺序 SPY、QQQ，表头列序变化时直接失败、保留旧值。
+            section, = match(
+                r"Fund Information Fund information Name State Street SPDR S&P 500 ETF \(SPY\) "
+                r"Invesco QQQ Trust \(QQQ\) (.*?) Performance Summary", text)
             month, day_of_month, year = match(
                 r"Fund fundamentals data as of (\d{2})/(\d{2})/(\d{4})", text)
             column = 0 if code == "SPX" else 1
-            pairs = [match(label + " " + NUMBER + "%? " + NUMBER, text)
+            pairs = [match(label + " " + NUMBER + "%? " + NUMBER, section)
                      for label in (r"Price/Earnings \(TTM\)", r"Price/Book \(TTM\)",
                                    r"Yield \(TTM\)")]
+            # 与页面下方 Holdings Based Style Analysis 表的 P/E 交叉核对，不一致则拒绝写入。
+            style_pe, = match(r"Weight Yield Expense Ratio P/E Contribution SEC TTM Net Gross "
+                              r"Return Risk " + symbol + r" .*? " + NUMBER + r" \$", text)
+            if abs(float(pairs[0][column]) - float(style_pe)) > 0.01:
+                raise ValueError("PV 两处 P/E 不一致，拒绝写入可疑估值")
+            # 宽松合理性区间（fail-closed）：宽基指数 PE/PB/股息率的历史量级之外即保留旧值标红。
+            bounds = {"SPX": ((12, 32), (2.5, 7.5), (0.4, 3.5)),
+                      "NDX": ((14, 38), (3.5, 11), (0.15, 2.5))}[code]
+            for pair, (low, high) in zip(pairs, bounds):
+                if not low <= float(pair[column]) <= high:
+                    raise ValueError("PV 估值超出合理区间，拒绝写入可疑估值")
             values = (date(int(year), int(month), int(day_of_month)).isoformat(),
                       *(pair[column] for pair in pairs))
     return {
@@ -160,6 +174,12 @@ def prepare(row, history, today):
         if any(row[k] != latest.get(k) for k in (*METRICS, "source_url", "valuation_method")):
             raise ValueError("同日指标冲突，保留原值待核对")
         return None
+    # 美股换源后曾出现整组数值偏移（疑似上游口径变体）：30 天内 PE/PB 相对上一条
+    # 记录跳变超过 15% 时拒绝写入、保留旧值标红，待人工核对后再放行。
+    if code in US and latest and (day - date.fromisoformat(latest["date"])).days <= 30:
+        for key in ("pe", "pb"):
+            if abs(row[key] / latest[key] - 1) > 0.15:
+                raise ValueError(f"{code} {key} 相对上一条记录跳变超过 15%，拒绝写入可疑估值")
 
     return {**row, **percentiles(row, prior)}
 
