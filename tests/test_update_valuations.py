@@ -43,15 +43,40 @@ class ValuationTests(unittest.TestCase):
             valuations.parse("HSHYLV", page)
 
     def test_us_uses_own_date_and_does_not_import_one_year_rank(self):
-        page = """标普500 S&P 500 · INX 估值分位（1年） · 2026-12-10
-        标普500（INX）当前 PE-TTM 为 22.25，处于所选历史区间 49.54% 分位；PB 为 4.98，
-        股息率 1.19% 分位 98.1% 指数整体口径 mcw""".encode()
+        # 锚定区域外故意放同名标签的诱饵数值，解析不得误取。
+        page = """Price/Earnings (TTM) 99.99 88.88 Price/Book (TTM) 9.99 8.88 Yield (TTM) 9.99% 8.88%
+        Fund Information Fund information Name State Street SPDR S&P 500 ETF (SPY)
+        Invesco QQQ Trust (QQQ) Asset Class U.S. Equity U.S. Equity
+        Price/Earnings (TTM) 22.25 30.10 Price/Book (TTM) 4.98 8.20
+        Yield (SEC) 1.10% 0.80% Yield (TTM) 1.19% 0.85% Assets 700.00 B 400.00 B
+        Performance Summary
+        Weight Yield Expense Ratio P/E Contribution SEC TTM Net Gross Return Risk
+        SPY State Street SPDR S&P 500 ETF Large Blend 100.00% 1.10% 1.19% 0.09% 0.09% 22.25 $28,969 100.00%
+        Weight Yield Expense Ratio P/E Contribution SEC TTM Net Gross Return Risk
+        QQQ Invesco QQQ Trust Large Growth 100.00% 0.80% 0.85% 0.18% 0.18% 30.10 $50,022 100.00%
+        Fund fundamentals data as of 12/10/2026""".encode()
         row = valuations.parse("SPX", page)
         self.assertEqual((row["date"], row["pe"], row["pb"], row["dividend_yield"]),
                          ("2026-12-10", 22.25, 4.98, 1.19))
         self.assertNotIn("pe_percentile_3y", row)
+        ndx = valuations.parse("NDX", page)
+        self.assertEqual((ndx["pe"], ndx["pb"], ndx["dividend_yield"]), (30.10, 8.20, 0.85))
+        swapped = page.replace(
+            b"Name State Street SPDR S&P 500 ETF (SPY)\n        Invesco QQQ Trust (QQQ)",
+            b"Name Invesco QQQ Trust (QQQ) State Street SPDR S&P 500 ETF (SPY)")
         with self.assertRaises(ValueError):
-            valuations.parse("NDX", page)
+            valuations.parse("SPX", swapped)
+        # 两处 P/E 不一致或数值超界时拒绝写入。
+        with self.assertRaises(ValueError):
+            valuations.parse("SPX", page.replace(b"22.25 $28,969", b"26.87 $28,969"))
+        with self.assertRaises(ValueError):
+            valuations.parse("SPX", page.replace(b"Price/Earnings (TTM) 22.25",
+                                                 b"Price/Earnings (TTM) 99.99")
+                             .replace(b"0.09% 22.25 $", b"0.09% 99.99 $"))
+        # 相对上一条记录跳变超过 15% 时拒绝写入（2026-12-30 Actions 偏移组数值形态）。
+        prior = {**row, "date": "2026-12-08", "pe": 21.74, "pb": 4.88}
+        with self.assertRaises(ValueError):
+            valuations.prepare({**row, "pe": 26.87, "pb": 5.67}, [prior], TODAY)
 
     def test_csi_uses_factsheet_date_not_launch_or_fetch_date(self):
         text = """2026年11月30日
