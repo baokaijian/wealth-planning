@@ -55,10 +55,10 @@
             "distribution_count": 0,
             "distribution_as_of": "",
             "distribution_months": {},
-            "distribution_coverage": "incomplete",
-            "distribution_coverage_incomplete": true,
-            "distribution_fetch_status": "fetch_failed",
-            "distribution_fetch_error": "<urlopen error _ssl.c:1001: The handshake operation timed out>",
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "confirmed_empty",
+            "distribution_fetch_error": "",
             "trailing_12m_distributions": []
         },
         "512890": {
@@ -101,10 +101,10 @@
             "distribution_months": {
                 "1": 1.0
             },
-            "distribution_coverage": "incomplete",
-            "distribution_coverage_incomplete": true,
-            "distribution_fetch_status": "fetch_failed",
-            "distribution_fetch_error": "<urlopen error _ssl.c:1001: The handshake operation timed out>",
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "verified",
+            "distribution_fetch_error": "",
             "trailing_12m_distributions": [
                 {
                     "ex_date": "2026-01-21",
@@ -130,10 +130,10 @@
             "distribution_count": 0,
             "distribution_as_of": "",
             "distribution_months": {},
-            "distribution_coverage": "incomplete",
-            "distribution_coverage_incomplete": true,
-            "distribution_fetch_status": "fetch_failed",
-            "distribution_fetch_error": "<urlopen error _ssl.c:1001: The handshake operation timed out>",
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "verified",
+            "distribution_fetch_error": "",
             "trailing_12m_distributions": []
         },
         "513530": {
@@ -165,10 +165,10 @@
                 "11": 0.083333,
                 "12": 0.083333
             },
-            "distribution_coverage": "incomplete",
-            "distribution_coverage_incomplete": true,
-            "distribution_fetch_status": "fetch_failed",
-            "distribution_fetch_error": "<urlopen error _ssl.c:1001: The handshake operation timed out>",
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "verified",
+            "distribution_fetch_error": "",
             "trailing_12m_distributions": [
                 {
                     "ex_date": "2026-01-21",
@@ -291,10 +291,10 @@
             "distribution_count": 0,
             "distribution_as_of": "",
             "distribution_months": {},
-            "distribution_coverage": "incomplete",
-            "distribution_coverage_incomplete": true,
-            "distribution_fetch_status": "fetch_failed",
-            "distribution_fetch_error": "<urlopen error _ssl.c:1001: The handshake operation timed out>",
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "confirmed_empty",
+            "distribution_fetch_error": "",
             "trailing_12m_distributions": []
         },
         "510500": {
@@ -395,10 +395,10 @@
             "distribution_count": 0,
             "distribution_as_of": "",
             "distribution_months": {},
-            "distribution_coverage": "incomplete",
-            "distribution_coverage_incomplete": true,
-            "distribution_fetch_status": "fetch_failed",
-            "distribution_fetch_error": "<urlopen error _ssl.c:1001: The handshake operation timed out>",
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "confirmed_empty",
+            "distribution_fetch_error": "",
             "trailing_12m_distributions": []
         },
         "518880": {
@@ -448,10 +448,10 @@
             "distribution_count": 0,
             "distribution_as_of": "",
             "distribution_months": {},
-            "distribution_coverage": "incomplete",
-            "distribution_coverage_incomplete": true,
-            "distribution_fetch_status": "fetch_failed",
-            "distribution_fetch_error": "<urlopen error _ssl.c:1001: The handshake operation timed out>",
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "confirmed_empty",
+            "distribution_fetch_error": "",
             "trailing_12m_distributions": []
         },
         "511010": {
@@ -569,10 +569,10 @@
             "distribution_months": {
                 "1": 1.0
             },
-            "distribution_coverage": "incomplete",
-            "distribution_coverage_incomplete": true,
-            "distribution_fetch_status": "fetch_failed",
-            "distribution_fetch_error": "<urlopen error _ssl.c:1001: The handshake operation timed out>",
+            "distribution_coverage": "complete",
+            "distribution_coverage_incomplete": false,
+            "distribution_fetch_status": "verified",
+            "distribution_fetch_error": "",
             "trailing_12m_distributions": [
                 {
                     "ex_date": "2026-01-19",
@@ -1261,21 +1261,20 @@
         "distribution_persistence": "verified per-security dividend events (ex_date, cash_per_unit, source) are persisted; fetch failures or unconfirmed empty responses never overwrite historical events, retain verified events within the 365-day window with incomplete coverage flagged, deduplicate on recovery, and expire events individually after 365 days"
     },
     "data_quality": {
-        "generated_at": "2027-01-01 17:38:32",
+        "generated_at": "2027-01-01 20:18:03",
         "assets_checked": 18,
-        "unverified_stable_cashflow_count": 1,
-        "fetch_error_count": 10,
-        "incomplete_coverage_count": 10,
+        "unverified_stable_cashflow_count": 4,
+        "fetch_error_count": 2,
+        "incomplete_coverage_count": 2,
         "alerts": [
             {
                 "code": "511360",
                 "name": "短融 ETF",
                 "income_type": "cash_interest",
                 "declared_yield": 2.7,
-                "severity": "error",
-                "reason": "dividend_source_fetch_failed",
-                "coverage": "incomplete",
-                "detail": "<urlopen error _ssl.c:1001: The handshake operation timed out>；覆盖不完整，365天窗口内无已核实历史分红明细（历史分红不代表未来承诺）。"
+                "severity": "warning",
+                "reason": "no_verified_cash_distribution_in_trailing_12m",
+                "detail": "该资产近12个月在分红数据源中无真实现金分配记录，界面使用的收益率是规划假设，不是可核验的实际分红，亦不构成未来分红承诺。"
             },
             {
                 "code": "512890",
@@ -1287,44 +1286,13 @@
                 "detail": "该资产近12个月在分红数据源中无真实现金分配记录，界面使用的收益率是规划假设，不是可核验的实际分红，亦不构成未来分红承诺。"
             },
             {
-                "code": "510880",
-                "name": "华泰柏瑞红利 ETF",
-                "income_type": "dividend",
-                "declared_yield": 4.0,
-                "severity": "error",
-                "reason": "dividend_source_fetch_failed",
-                "coverage": "incomplete",
-                "detail": "<urlopen error _ssl.c:1001: The handshake operation timed out>；覆盖不完整，已保留365天窗口内 1 条已核实历史分红明细并按最新价格重算（历史分红不代表未来承诺）。"
-            },
-            {
                 "code": "561960",
                 "name": "央企股东回报 ETF",
                 "income_type": "dividend",
                 "declared_yield": 4.2,
-                "severity": "error",
-                "reason": "dividend_source_fetch_failed",
-                "coverage": "incomplete",
-                "detail": "<urlopen error _ssl.c:1001: The handshake operation timed out>；覆盖不完整，365天窗口内无已核实历史分红明细（历史分红不代表未来承诺）。"
-            },
-            {
-                "code": "513530",
-                "name": "恒生港股通高股息低波 ETF",
-                "income_type": "dividend",
-                "declared_yield": 4.8,
-                "severity": "error",
-                "reason": "dividend_source_fetch_failed",
-                "coverage": "incomplete",
-                "detail": "<urlopen error _ssl.c:1001: The handshake operation timed out>；覆盖不完整，已保留365天窗口内 12 条已核实历史分红明细并按最新价格重算（历史分红不代表未来承诺）。"
-            },
-            {
-                "code": "563360",
-                "name": "中证A500 ETF",
-                "income_type": "capital_growth",
-                "declared_yield": 1.2,
-                "severity": "error",
-                "reason": "dividend_source_fetch_failed",
-                "coverage": "incomplete",
-                "detail": "<urlopen error _ssl.c:1001: The handshake operation timed out>；覆盖不完整，365天窗口内无已核实历史分红明细（历史分红不代表未来承诺）。"
+                "severity": "warning",
+                "reason": "no_verified_cash_distribution_in_trailing_12m",
+                "detail": "该资产近12个月在分红数据源中无真实现金分配记录，界面使用的收益率是规划假设，不是可核验的实际分红，亦不构成未来分红承诺。"
             },
             {
                 "code": "588000",
@@ -1335,16 +1303,6 @@
                 "reason": "dividend_source_unconfirmed_empty",
                 "coverage": "incomplete",
                 "detail": "dividend source reported empty history contradicting previously verified distributions；覆盖不完整，365天窗口内无已核实历史分红明细（历史分红不代表未来承诺）。"
-            },
-            {
-                "code": "513100",
-                "name": "纳斯达克100 ETF",
-                "income_type": "capital_growth",
-                "declared_yield": 0.5,
-                "severity": "error",
-                "reason": "dividend_source_fetch_failed",
-                "coverage": "incomplete",
-                "detail": "<urlopen error _ssl.c:1001: The handshake operation timed out>；覆盖不完整，365天窗口内无已核实历史分红明细（历史分红不代表未来承诺）。"
             },
             {
                 "code": "518880",
@@ -1361,20 +1319,9 @@
                 "name": "政金债券 ETF",
                 "income_type": "cash_interest",
                 "declared_yield": 2.6,
-                "severity": "error",
-                "reason": "dividend_source_fetch_failed",
-                "coverage": "incomplete",
-                "detail": "<urlopen error _ssl.c:1001: The handshake operation timed out>；覆盖不完整，365天窗口内无已核实历史分红明细（历史分红不代表未来承诺）。"
-            },
-            {
-                "code": "512100",
-                "name": "南方中证1000 ETF",
-                "income_type": "capital_growth",
-                "declared_yield": 0.0,
-                "severity": "error",
-                "reason": "dividend_source_fetch_failed",
-                "coverage": "incomplete",
-                "detail": "<urlopen error _ssl.c:1001: The handshake operation timed out>；覆盖不完整，已保留365天窗口内 1 条已核实历史分红明细并按最新价格重算（历史分红不代表未来承诺）。"
+                "severity": "warning",
+                "reason": "no_verified_cash_distribution_in_trailing_12m",
+                "detail": "该资产近12个月在分红数据源中无真实现金分配记录，界面使用的收益率是规划假设，不是可核验的实际分红，亦不构成未来分红承诺。"
             }
         ]
     },
